@@ -1,0 +1,207 @@
+[
+  {
+    "id": "flyingbird",
+    "name": "FlyingBird 飞鸟云",
+    "slug": "flyingbird",
+    "tagline": "稳定BGP多线隧道中转 · 解锁4K流媒体与ChatGPT",
+    "description": "FlyingBird 飞鸟云是一家主打多入口 BGP 隧道中转的知名机场品牌，节点网络覆盖亚太主力地区，重点针对晚高峰流媒体观看与海外 AI 工具（ChatGPT/Claude）进行路由优化与原生 IP 落地解锁，性价比适中，适合追剧与日常办公人群。",
+    "officialUrl": "https://flyingbird.com",
+    "affiliateUrl": "https://wallights.blog/go/flyingbird",
+    "startingPrice": 15.0,
+    "currency": "¥",
+    "billingCycle": "月付",
+    "startingTraffic": 100,
+    "trafficUnit": "GB",
+    "lineType": "BGP多线公网隧道中转",
+    "protocols": ["Shadowsocks", "Trojan"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国", "韩国"],
+    "deviceLimit": "3台同时在线",
+    "aiSupport": ["ChatGPT (Web/App)", "Claude", "Gemini", "Copilot"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube 4K", "Hulu", "Bilibili港澳台"],
+    "advantages": [
+      "公网优质 BGP 入口，高峰期网络丢包率控制较好",
+      "绝大多数节点具备原生流媒体及 AI 解锁能力",
+      "入门门槛低，支持灵活月付与半年付方案",
+      "提供详尽的 Windows/Mac/iOS/Android 订阅导入指引"
+    ],
+    "disadvantages": [
+      "不提供完全不限速的超大带宽专属游戏低延迟节点",
+      "无小众冷门亚非拉国家节点覆盖",
+      "极端敏感时期公网入口可能偶尔受波动影响"
+    ],
+    "suitableFor": ["海外流媒体重度用户", "ChatGPT/AI 日常办公", "轻度至中度翻墙刚需者", "学生与职场白领"],
+    "sources": ["官方定价页面 (2025/2026公开资料)", "网络技术社群用户抽样反馈"],
+    "lastVerified": "2026-03-01",
+    "testStatus": "official-data",
+    "unitPricePerGB": 0.15,
+    "plans": [
+      { "name": "基础套餐", "price": 15, "traffic": 100, "period": "月付", "device": "2台" },
+      { "name": "进阶套餐", "price": 30, "traffic": 250, "period": "月付", "device": "3台" },
+      { "name": "旗舰大流量", "price": 58, "traffic": 600, "period": "月付", "device": "5台" }
+    ]
+  },
+  {
+    "id": "wlink",
+    "name": "Wlink 极速专线",
+    "slug": "wlink",
+    "tagline": "全节点 IEPL 纯内网专线 · 极低游戏延迟与晚高峰零丢包",
+    "description": "Wlink 专注于提供高品质企业级 IEPL 纯内网专线，不经过公网 GFW 防火墙检测，在敏感时期拥有极强的抗封锁能力与网络可用性。节点延迟低且抖动极小，特别适合对外服游戏加速、高频商务视频会议和稳定跨境贸易。",
+    "officialUrl": "https://wlink.network",
+    "affiliateUrl": "https://wallights.blog/go/wlink",
+    "startingPrice": 25.0,
+    "currency": "¥",
+    "billingCycle": "月付",
+    "startingTraffic": 120,
+    "trafficUnit": "GB",
+    "lineType": "企业级 IEPL 纯内网专线",
+    "protocols": ["Shadowsocks", "Vmess"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "德国"],
+    "deviceLimit": "4台同时在线",
+    "aiSupport": ["ChatGPT (全平台支持)", "Claude 3.5/Opus", "OpenAI API", "Midjourney"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube 4K/8K", "Spotify", "BBC iPlayer"],
+    "advantages": [
+      "全程内网专线传输，晚高峰无卡顿、极低网络抖动",
+      "对 Steam/Epic/美服日服游戏加速支持良好，延迟低",
+      "抗封锁能力出众，敏感时期稳定在线不失联",
+      "工单响应迅速，技术支持运维专业"
+    ],
+    "disadvantages": [
+      "起步价格较普通公网中转稍高",
+      "没有小额低容量试用包",
+      "节点数量精简，集中在主流商业热点地区"
+    ],
+    "suitableFor": ["外服游戏玩家", "跨境电商与商务会议", "对稳定性与防失联有严苛要求的高端用户"],
+    "sources": ["官方线路架构白皮书", "网络延迟监测工具抽样数据"],
+    "lastVerified": "2026-03-01",
+    "testStatus": "official-data",
+    "unitPricePerGB": 0.208,
+    "plans": [
+      { "name": "标准专线版", "price": 25, "traffic": 120, "period": "月付", "device": "3台" },
+      { "name": "豪华商务版", "price": 48, "traffic": 300, "period": "月付", "device": "5台" },
+      { "name": "极客尊享版", "price": 88, "traffic": 700, "period": "月付", "device": "8台" }
+    ]
+  },
+  {
+    "id": "suda",
+    "name": "速达云 SudaCloud",
+    "slug": "suda",
+    "tagline": "高性价比老牌机场 · 灵活百兆中转与低资费方案",
+    "description": "速达云是一家长期运营的平价高性价比机场，提供入门门槛极低的套餐选项，以千兆公网隧道中转为主，配合部分优化直连节点。非常适合预算有限的学生群体、轻度浏览网页查资料以及作为主力机场的备用梯子。",
+    "officialUrl": "https://sudacloud.io",
+    "affiliateUrl": "https://wallights.blog/go/suda",
+    "startingPrice": 9.9,
+    "currency": "¥",
+    "billingCycle": "月付",
+    "startingTraffic": 80,
+    "trafficUnit": "GB",
+    "lineType": "公网隧道中转 + 优质优化直连",
+    "protocols": ["Shadowsocks", "Trojan"],
+    "regions": ["香港", "台湾", "日本", "美国", "新加坡"],
+    "deviceLimit": "2台同时在线",
+    "aiSupport": ["ChatGPT (Web可用)", "Gemini", "Claude (部分节点)"],
+    "streamingSupport": ["YouTube 4K", "Netflix (主流节点)", "Disney+ (部分节点)"],
+    "advantages": [
+      "月付 9.9 元极低门槛，试错成本几乎为零",
+      "老牌团队运营多年，跑路风险相较新成立野鸡机场低",
+      "提供不限时按量付费流量包选择，适合备用",
+      "节点更新频率高，遇到异常切换迅速"
+    ],
+    "disadvantages": [
+      "晚高峰（20:00-23:00）部分高负载节点偶有缓冲",
+      "不支持内网专线，延迟表现一般",
+      "客服主要依靠工单，非实时在线客服"
+    ],
+    "suitableFor": ["学生党与刚接触科学上网的新手", "轻度谷歌学术、维基百科查阅者", "双机场策略中的备用节点"],
+    "sources": ["官方公开价格表", "用户社群日常使用反馈"],
+    "lastVerified": "2026-03-01",
+    "testStatus": "official-data",
+    "unitPricePerGB": 0.124,
+    "plans": [
+      { "name": "入门轻量包", "price": 9.9, "traffic": 80, "period": "月付", "device": "2台" },
+      { "name": "标准畅享包", "price": 18.8, "traffic": 200, "period": "月付", "device": "3台" },
+      { "name": "大容量年付", "price": 99.0, "traffic": 1200, "period": "年付", "device": "3台" }
+    ]
+  },
+  {
+    "id": "tag",
+    "name": "TAG VPN (全球节点航母)",
+    "slug": "tag",
+    "tagline": "全球90+国家与地区冷门节点覆盖 · 专线集群与原生家庭宽带IP",
+    "description": "TAG VPN 被誉为机场界的“冷门节点航母”，覆盖全球近百个国家与地区，包括南极洲、格陵兰岛、非洲、南美等极其罕见的冷门地理位置。全节点采用专属专线和高品质住宅/原生 IP，适合特定国家业务运营、跨国营销调研与高端极客。",
+    "officialUrl": "https://tagvpn.net",
+    "affiliateUrl": "https://wallights.blog/go/tag",
+    "startingPrice": 99.0,
+    "currency": "¥",
+    "billingCycle": "月付",
+    "startingTraffic": 200,
+    "trafficUnit": "GB",
+    "lineType": "高端专线 + 全球原生BGP/家庭宽带集群",
+    "protocols": ["Shadowsocks", "Trojan"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国", "德国", "全球90+国家/地区"],
+    "deviceLimit": "5台同时在线",
+    "aiSupport": ["ChatGPT 全功能", "Claude", "Sora", "Perplexity", "Grok"],
+    "streamingSupport": ["Netflix 全球区", "Disney+", "HBO Max", "DAZN", "AbemaTV", "BBC iPlayer"],
+    "advantages": [
+      "全球节点覆盖最广的机场之一，满足全球冷门国家网络访问需求",
+      "全专线节点接入，稳定性与解锁率处于行业顶级水准",
+      "大量提供当地原生真实 ISP 家庭宽带节点，防封控风控能力极强",
+      "运营超多年，信誉与技术底蕴扎实"
+    ],
+    "disadvantages": [
+      "价格昂贵，起步月费近百元，不适合普通低预算用户",
+      "普通用户绝大多数冷门节点利用率极低",
+      "对新手来说节点列表较长，选择稍显繁琐"
+    ],
+    "suitableFor": ["跨国出海业务、海外社媒矩阵运营人员", "全球流媒体全区域收集控", "对极度罕见国家网络有刚性需求者"],
+    "sources": ["TAG官方节点白皮书", "全球节点拓扑实测"],
+    "lastVerified": "2026-03-01",
+    "testStatus": "official-data",
+    "unitPricePerGB": 0.495,
+    "plans": [
+      { "name": "个人月付版", "price": 99, "traffic": 200, "period": "月付", "device": "5台" },
+      { "name": "特级进阶版", "price": 180, "traffic": 450, "period": "月付", "device": "8台" },
+      { "name": "企业团队年费版", "price": 990, "traffic": 3000, "period": "年付", "device": "15台" }
+    ]
+  },
+  {
+    "id": "kuairou",
+    "name": "快柔加速 Kuairou",
+    "slug": "kuairou",
+    "tagline": "大带宽大流量高并发方案 · 专线中转与多设备共享",
+    "description": "快柔加速主打大流量、高并发与性价比优势，采用公网高防隧道与专线混合调度架构，套餐流量充足，设备限制宽松，适合多人合租、家庭共享网络、大文件下载以及 4K/8K 超高清视频长时间观看。",
+    "officialUrl": "https://kuairou.cloud",
+    "affiliateUrl": "https://wallights.blog/go/kuairou",
+    "startingPrice": 19.9,
+    "currency": "¥",
+    "billingCycle": "月付",
+    "startingTraffic": 200,
+    "trafficUnit": "GB",
+    "lineType": "多入口公网隧道 + 混合专线调度",
+    "protocols": ["Shadowsocks", "Vless", "Trojan"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国", "澳大利亚"],
+    "deviceLimit": "6台同时在线",
+    "aiSupport": ["ChatGPT", "Claude", "Gemini Pro", "Poe"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube 4K", "Hulu"],
+    "advantages": [
+      "每 GB 成本仅约 0.1 元，流量给得足，性价比出色",
+      "允许 6 台设备同时连接，非常适合宿舍合租与家庭多端共享",
+      "支持现代 Vless / Trojan 协议，连接建立迅速",
+      "针对欧美主流下载源做了大带宽调度，峰值吞吐量高"
+    ],
+    "disadvantages": [
+      "游戏加速延迟比不上纯内网 IEPL 专线",
+      "部分小众流媒体未做针对性全天候维护",
+      "晚高峰个别高负载节点偶有轻微限速"
+    ],
+    "suitableFor": ["多设备用户、家庭/宿舍合租", "大流量超高清视频爱好者", "追求单 GB 超低成本的用户"],
+    "sources": ["官方套餐说明书", "多设备并发压力抽检"],
+    "lastVerified": "2026-03-01",
+    "testStatus": "official-data",
+    "unitPricePerGB": 0.0995,
+    "plans": [
+      { "name": "青春超值版", "price": 19.9, "traffic": 200, "period": "月付", "device": "6台" },
+      { "name": "畅饮海量版", "price": 36.0, "traffic": 500, "period": "月付", "device": "8台" },
+      { "name": "极速家庭版", "price": 68.0, "traffic": 1200, "period": "月付", "device": "12台" }
+    ]
+  }
+]

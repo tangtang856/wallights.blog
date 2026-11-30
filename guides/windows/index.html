@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows系统配置机场节点教程：Clash Verge与v2rayN指南 - Wallights</title>
+  <meta name="description" content="图文详解 Windows 系统下 Clash Verge Rev 与 v2rayN 的下载安装、订阅链接导入、系统代理及 TUN 模式设置。">
+  <meta name="keywords" content="vpn, vpn节点, 机场配置, Windows 机场节点配置指南：Clash Verge Rev 快速上手, 科学上网教程, 客户端设置">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wallights.blog/guides/windows/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wallights.blog/guides/windows/">
+  <meta property="og:title" content="Windows系统配置机场节点教程：Clash Verge与v2rayN指南 - Wallights">
+  <meta property="og:description" content="图文详解 Windows 系统下 Clash Verge Rev 与 v2rayN 的下载安装、订阅链接导入、系统代理及 TUN 模式设置。">
+  <meta property="og:site_name" content="Wallights 机场博客">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows系统配置机场节点教程：Clash Verge与v2rayN指南 - Wallights">
+  <meta name="twitter:description" content="图文详解 Windows 系统下 Clash Verge Rev 与 v2rayN 的下载安装、订阅链接导入、系统代理及 TUN 模式设置。">
+  
+  <!-- Pure Native CSS (Strict Relative Path) -->
+  <link rel="stylesheet" href="../../css/style.css">
+  
+  <!-- Structured Data Schema for Bing SEO -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wallights.blog/#website",
+      "url": "https://wallights.blog",
+      "name": "Wallights 机场博客",
+      "description": "专业中文机场推荐与科学上网节点导航",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Wallights Editorial Team",
+        "url": "https://wallights.blog"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://wallights.blog/guides/windows/#webpage",
+      "url": "https://wallights.blog/guides/windows/",
+      "name": "Windows系统配置机场节点教程：Clash Verge与v2rayN指南 - Wallights",
+      "description": "图文详解 Windows 系统下 Clash Verge Rev 与 v2rayN 的下载安装、订阅链接导入、系统代理及 TUN 模式设置。"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="logo-area" title="Wallights 博客首页">
+        <span>Wallights</span>
+        <span class="logo-badge">LAB</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="../../index.html" class="nav-link">首页</a><a href="../../recommend/index.html" class="nav-link">机场推荐</a><a href="../../ranking/index.html" class="nav-link">综合排行</a><a href="../../review/index.html" class="nav-link">评测档案</a><a href="../../compare/index.html" class="nav-link">在线对比</a><a href="../index.html" class="nav-link">新手教程</a><a href="../../blog/index.html" class="nav-link">专栏文章</a><a href="../../glossary/index.html" class="nav-link">知识百科</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../compare/index.html" class="btn-header-search" title="打开机场对比工具">
+          <span>⚡ 对比工具</span>
+        </a>
+        <button class="mobile-toggle" aria-label="切换移动端导航">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-content">
+      <a href="../../index.html" class="mobile-nav-link">首页</a><a href="../../recommend/index.html" class="mobile-nav-link">机场推荐</a><a href="../../ranking/index.html" class="mobile-nav-link">综合排行</a><a href="../../review/index.html" class="mobile-nav-link">评测档案</a><a href="../../compare/index.html" class="mobile-nav-link">在线对比</a><a href="../index.html" class="mobile-nav-link">新手教程</a><a href="../../blog/index.html" class="mobile-nav-link">专栏文章</a><a href="../../glossary/index.html" class="mobile-nav-link">知识百科</a>
+    </div>
+  </div>
+
+  <!-- Main Content Wrap -->
+  <main class="content-wrap">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="路径导航"><a href="../../index.html">首页</a><span class="breadcrumb-sep">/</span> <a href="../index.html">新手教程中心</a><span class="breadcrumb-sep">/</span> <span class="breadcrumb-current">Windows 机场节点配置指南：Clash Verge Rev 快速上手</span></nav>
+      
+      <div class="article-header">
+        <h1 class="article-h1">Windows 机场节点配置指南：Clash Verge Rev 快速上手</h1>
+        <p class="article-meta">发布时间：2026-03-01 · 分类：全平台新手教程 · 审核：Wallights 技术实验室</p>
+      </div>
+      <div class="prose">
+        <p class="article-lead" style="font-size:1.1rem;color:var(--neutral-dark);font-weight:500;">图文详解 Windows 系统下 Clash Verge Rev 与 v2rayN 的下载安装、订阅链接导入、系统代理及 TUN 模式设置。</p>
+        
+        <h2>准备工作</h2>
+        <p>在开始配置之前，您需要：</p>
+        <ol>
+          <li>一台运行 Windows 10/11 的电脑；</li>
+          <li>一个有效的机场订阅链接（如尚未购买，可参考 <a href="../../recommend/index.html">机场推荐专区</a>）；</li>
+          <li>下载现代开源客户端：推荐 <strong>Clash Verge Rev</strong>（支持最新 Clash Meta/Mihomo 内核）。</li>
+        </ol>
+
+        <h2>第一步：下载并安装 Clash Verge Rev</h2>
+        <p>前往 Clash Verge Rev 的官方 GitHub Releases 页面，下载带有 <code>x64-setup.exe</code> 后缀的安装包，按提示完成安装。启动软件后，您将看到简洁的现代操作界面。</p>
+
+        <h2>第二步：导入机场订阅链接</h2>
+        <ol>
+          <li>登录您所购买的机场后台，找到“一键导入”或“复制 Clash 订阅链接”；</li>
+          <li>打开 Clash Verge Rev，点击左侧菜单栏的 <strong>「订阅 (Profiles)」</strong>；</li>
+          <li>在顶部的输入框中粘贴您的订阅链接，点击右侧的 <strong>「导入 (Import)」</strong> 按钮；</li>
+          <li>等待几秒，软件将自动下载节点配置列表。成功后，在订阅列表中右键该配置，选择“选中 (Select)”。</li>
+        </ol>
+
+        <h2>第三步：选择节点并开启系统代理</h2>
+        <ol>
+          <li>点击左侧的 <strong>「代理 (Proxies)」</strong> 页面，展开主节点组（通常命名为 PROXY、节点选择 或 自动选择）；</li>
+          <li>点击任意低延迟节点（如香港、新加坡、日本节点）；</li>
+          <li>点击左侧的 <strong>「设置 (Settings)」</strong>，开启 <strong>「系统代理 (System Proxy)」</strong> 开关。</li>
+        </ol>
+
+        <h2>第四步：TUN 虚拟网卡模式（可选进阶）</h2>
+        <p>如果您需要为不支持系统代理的软件（如某些外服游戏、终端命令行或特定应用）进行网络代理，可以在设置中开启 <strong>「TUN 模式」</strong>。首次开启时系统会提示安装虚拟网卡驱动，点击确认即可实现全局真流量转发。</p>
+      
+
+        <div style="margin-top: 40px; padding: 20px; background: var(--neutral-light); border-radius: var(--radius-md);">
+          <h3>相关推荐与延伸</h3>
+          <p>配置好客户端后，还需要挑选稳定高速的节点？请阅读：<a href="../../recommend/index.html">2026 最新精选机场推荐导航 &rarr;</a></p>
+          <p>如需了解节点连接原理与协议科普：<a href="../../glossary/index.html">知识百科中心 &rarr;</a></p>
+        </div>
+      </div>
+    
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Wallights 科学上网资讯</h3>
+          <p>专注于中文网络加速生态的客观测评与实用指南。围绕机场推荐、节点延迟、性价比排行与协议技术提供无偏见的数据参考。</p>
+        </div>
+        <div class="footer-col">
+          <h4>导航中心</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐</a></li>
+            <li><a href="../../ranking/index.html">排行榜单</a></li>
+            <li><a href="../../compare/index.html">在线横向对比</a></li>
+            <li><a href="../index.html">全平台新手教程</a></li>
+            <li><a href="../../blog/index.html">技术与避坑专栏</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>核心专题</h4>
+          <ul class="footer-links">
+            <li><a href="../../recommend/budget/index.html">低预算平价机场</a></li>
+            <li><a href="../../recommend/premium/index.html">高端专线节点</a></li>
+            <li><a href="../../recommend/stable/index.html">防失联稳定专区</a></li>
+            <li><a href="../../recommend/ai/index.html">ChatGPT 解锁节点</a></li>
+            <li><a href="../../recommend/streaming/index.html">Netflix 流媒体专线</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>信誉与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../editorial-policy/index.html">独立编辑政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私权保护</a></li>
+            <li><a href="../../contact/index.html">联系与勘误</a></li>
+            <li><a href="../../sitemap.xml">网站地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          声明：本站旨在分享网络技术科普、代理协议解析与公开套餐整理，请使用者严格遵守中华人民共和国法律法规，严禁将网络代理技术用于违法违规行为。
+        </div>
+        <div>
+          &copy; 2026 Wallights.blog 保留所有权利。
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

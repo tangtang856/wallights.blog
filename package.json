@@ -1,0 +1,26 @@
+{
+  "name": "wallights.blog",
+  "version": "1.0.0",
+  "description": "专业中文机场评测与科学上网节点导航博客 - 专攻 Bing 自然搜索流量",
+  "main": "index.html",
+  "scripts": {
+    "build": "node scripts/build-site.js",
+    "audit": "node scripts/audit-seo.js",
+    "check-links": "node scripts/check-links.js",
+    "validate-content": "node scripts/validate-content.js",
+    "indexnow": "node scripts/indexnow.js",
+    "test": "npm run audit && npm run check-links && npm run validate-content"
+  },
+  "keywords": [
+    "机场推荐",
+    "机场节点",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn机场",
+    "vpn节点",
+    "vpn推荐"
+  ],
+  "author": "Wallights Editorial Team",
+  "license": "MIT"
+}

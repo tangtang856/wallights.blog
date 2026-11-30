@@ -1,0 +1,41 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,商业调查与聚合,index.html,Pillar / Homepage,P0,2026最新优质机场推荐与节点评测指南 - Wallights,2026 优质机场推荐与稳定节点选购指南
+梯子推荐,商业与实用导航,recommend/index.html,Category,P0,高速稳定梯子推荐与科学上网节点导航 - Wallights,稳定高速梯子推荐与科学上网节点精选
+性价比机场,价格敏感型购买决策,ranking/value/index.html,Ranking,P0,2026年高性价比机场排行与低资费节点推荐 - Wallights,高性价比机场推荐排行榜与资费流量对比
+机场节点,技术与线路查找,recommend/stable/index.html,Category,P0,稳定高速机场节点推荐与防失联专线解析 - Wallights,稳定机场节点与防失联专线选购推荐
+vpn,基础概念与安全工具,guides/vpn-vs-airport/index.html,Guide,P1,VPN是什么？VPN与代理机场节点深度对比区别解析 - Wallights,VPN 与机场节点有何不同？全面科普与选型建议
+vpn推荐,翻墙与国际网络访问需求,recommend/premium/index.html,Category,P0,稳定不掉线海外VPN与高端专线机场推荐 - Wallights,高端专线机场推荐与稳定翻墙网络精选
+vpn机场,双重意图与节点订阅,blog/vpn-airport-protocol-analysis/index.html,Article,P1,VPN机场是什么意思？常见协议与连接原理科普 - Wallights,详解VPN机场与协议原理：Shadowsocks、Vmess与Trojan
+vpn节点,网络节点与线路配置,guides/index.html,Guide Hub,P1,常用VPN节点配置与全平台客户端新手教程中心 - Wallights,常用节点配置与全平台新手教程中心
+低预算机场,极致省钱与学生党,recommend/budget/index.html,Category,P1,低预算平价机场推荐 - 月付几元的高性价比方案,低预算平价机场精选：轻度与备用节点推荐
+新手入门机场,易用性与一键导入,recommend/beginner/index.html,Category,P1,新手友好型机场推荐 - 支持一键导入与小白配置,新手入门机场推荐：开箱即用与傻瓜式客户端支持
+AI专用机场,解锁ChatGPT/Claude等大模型,recommend/ai/index.html,Category,P1,ChatGPT与Claude专用原生IP机场推荐 - Wallights,ChatGPT与AI大模型专用原生IP机场推荐
+流媒体机场,解锁Netflix/Disney+/YouTube 4K,recommend/streaming/index.html,Category,P1,流媒体解锁机场推荐 - Netflix与Disney+ 4K极速节点,流媒体解锁机场推荐：超清4K与无卡顿节点
+综合排行榜,全方位综合评级,ranking/overall/index.html,Ranking,P0,2026年度机场综合排行榜 - 稳定性与速度综合考量,2026年度机场综合排行榜
+低预算排行榜,最省钱方案排行,ranking/budget/index.html,Ranking,P1,低预算平价机场排行榜 - 10元内月付方案横向PK,低预算平价机场排行榜
+稳定性排行榜,抗封锁与晚高峰保障,ranking/stable/index.html,Ranking,P0,防失联与高可用机场稳定性排行榜 - 晚高峰不卡顿,高可用稳定机场排行榜：晚高峰表现与防封锁测试
+机场横向对比工具,自选对比选型,compare/index.html,Tool,P0,机场横向对比工具 - 价格、流量、协议与解锁参数自选比较,机场在线横向对比工具
+飞鸟机场评测,品牌评测与真实体验,review/flyingbird/index.html,Review,P1,飞鸟云机场深度评测：BGP隧道专线与流媒体解锁实测,飞鸟云机场全面评测与套餐资费分析
+Wlink评测,品牌评测与真实体验,review/wlink/index.html,Review,P1,Wlink 机场深度评测：IEPL内网专线与游戏低延迟节点,Wlink 机场全面评测与网络延迟测试
+速达云评测,品牌评测与真实体验,review/suda/index.html,Review,P1,速达云机场评测：老牌平价节点与轻度翻墙方案分析,速达云机场全面评测与优缺点说明
+TAG评测,品牌评测与真实体验,review/tag/index.html,Review,P1,TAG VPN 机场评测：全球小众国家冷门节点航母级分析,TAG VPN 机场全面评测与全节点解析
+快狗/快柔评测,品牌评测与真实体验,review/kuairou/index.html,Review,P1,快柔加速评测：大流量高并发与流媒体专线测试,快柔加速全面评测与大带宽使用分析
+Windows客户端教程,软件配置与使用,guides/windows/index.html,Tutorial,P1,Windows系统配置机场节点教程：Clash Verge与v2rayN指南,Windows 机场节点配置指南：Clash Verge Rev 快速上手
+Android客户端教程,软件配置与使用,guides/android/index.html,Tutorial,P1,Android安卓系统配置机场节点教程：Clash Meta与v2rayNG,Android 安卓手机机场节点配置完整教程
+iOS客户端教程,软件配置与使用,guides/ios/index.html,Tutorial,P1,iOS苹果手机配置节点教程：Shadowrocket与Loon配置,iOS (iPhone/iPad) 科学上网节点配置指南
+macOS客户端教程,软件配置与使用,guides/macos/index.html,Tutorial,P1,macOS苹果电脑配置机场节点教程：Clash Verge与Surge,macOS 系统机场节点与代理配置指南
+选购防踩坑指南,知识科普与防跑路,blog/how-to-choose-reliable-airport/index.html,Article,P1,如何选择靠谱机场？防跑路与避坑指南2026 - Wallights,如何选择靠谱稳定的机场？避坑与防跑路实用指南
+节点测速与延迟分析,网络测速指标科普,blog/node-speed-latency-guide/index.html,Article,P1,机场节点测速指南：带宽、延迟、丢包率与晚高峰体验,深入解析机场测速：真连接延迟与有效下行速率
+节点超时排查,技术故障解决,blog/troubleshoot-node-timeout/index.html,Article,P1,机场节点超时或无法上网？常见网络报错与解决思路,机场节点连接超时？5步排查解决无法上网问题
+流媒体解锁原理,技术原理科普,blog/streaming-unlock-principles/index.html,Article,P1,流媒体解锁原理与原生IP判定机制深度解析 - Wallights,流媒体分流与原生IP解锁原理解析
+Shadowsocks协议百科,术语与技术百科,glossary/shadowsocks/index.html,Glossary,P2,什么是 Shadowsocks (SS) 协议？加密代理基础原理,Shadowsocks (SS) 协议详解
+Vmess与Vless协议百科,术语与技术百科,glossary/vmess-vless/index.html,Glossary,P2,Vmess 与 Vless 协议有何不同？Xray核心架构解析,Vmess 与 Vless 协议深度对比
+Trojan协议百科,术语与技术百科,glossary/trojan/index.html,Glossary,P2,什么是 Trojan 协议？伪装HTTPS流量原理解析,Trojan 协议工作机制与防封锁原理
+IPLC与IEPL专线百科,线路分类与网络百科,glossary/iplc-iepl/index.html,Glossary,P2,什么是 IPLC / IEPL 专线？与普通中转节点的区别,IPLC 与 IEPL 内网专线深度科普
+Clash与内核百科,工具概念与订阅机制,glossary/clash/index.html,Glossary,P2,Clash 客户端与订阅转换机制科普 - Wallights,Clash 内核与规则分流机制科普
+关于我们,透明度与可信度,about/index.html,Trust,P2,关于 Wallights - 独立客观的机场与节点资讯平台,关于 Wallights 评测实验室
+联系方式,站长与读者交流,contact/index.html,Trust,P2,联系我们 - Wallights 反馈与商务咨询,联系我们与勘误通道
+编辑政策,客观性与评测流程,editorial-policy/index.html,Trust,P2,编辑准则与评测政策声明 - Wallights,独立编辑准则与数据核实政策
+隐私政策,合规隐私声明,privacy-policy/index.html,Trust,P2,隐私权保护政策 - Wallights,用户隐私权保护政策
+免责声明,合规免责,disclaimer/index.html,Trust,P2,网站免责声明与服务使用规范 - Wallights,法律免责声明与使用条款
+404页面,友好导航与重定向,404.html,Error,P2,404 - 页面未找到 - Wallights,404 - 抱歉，页面不存在
