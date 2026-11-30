@@ -1562,15 +1562,53 @@ function buildTrustPages() {
     {
       path: 'contact/index.html',
       canonical: 'contact/',
-      title: '联系我们 - Wallights 反馈与商务咨询',
-      h1: '联系我们与数据勘误通道',
+      title: '联系我们 - 官方商务合作与技术咨询 - Wallights',
+      h1: '官方商务合作与技术咨询通道',
       content: `
-        <p>如果您发现本站收录的机场价格、套餐流量或技术特性存在更新延迟，或您是服务商需要更新公开资料，欢迎通过以下方式与我们取得联系：</p>
-        <ul>
-          <li><strong>官方电子邮箱：</strong>contact@wallights.blog</li>
-          <li><strong>技术勘误 GitHub Issue：</strong>欢迎在官方仓库提交 Pull Request 或 Issue 反馈。</li>
-        </ul>
-        <p>注意：本站不直接销售任何翻墙服务或节点订阅，如遇具体机场账号或充值问题，请直接在对应服务商官网提交工单支持。</p>
+        <p class="article-lead" style="font-size:1.1rem;color:var(--neutral-dark);font-weight:500;">
+          Wallights 实验室始终秉持客观、透明、专业的技术态度，面向全球优质机场服务商、网络技术创作者及出海企业开放全天候商务与技术对接通道。
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:20px;margin:28px 0;">
+          <!-- Telegram Card -->
+          <div style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);color:#ffffff;padding:26px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);">
+            <div style="font-size:2rem;margin-bottom:8px;">✈️</div>
+            <h3 style="color:#ffffff;font-size:1.3rem;margin-bottom:6px;">Telegram 官方即时联络</h3>
+            <p style="font-size:0.85rem;color:#e0f2fe;line-height:1.5;margin-bottom:14px;">优先推荐。适合紧急商务洽谈、节点收录申请、评测数据更新与技术咨询。</p>
+            <div style="background:rgba(255,255,255,0.15);padding:10px 14px;border-radius:var(--radius-md);margin-bottom:16px;font-size:1.1rem;font-weight:800;font-family:var(--font-mono);">
+              @xintangtang
+            </div>
+            <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" class="hero-btn hero-btn-primary" style="background:#ffffff;color:#0284c7;font-weight:700;display:inline-block;padding:10px 20px;">
+              打开 Telegram 即刻直连 &rarr;
+            </a>
+            <div style="font-size:0.75rem;color:#bae6fd;margin-top:10px;">• 工作日 7×12 小时在线即时响应</div>
+          </div>
+
+          <!-- Gmail Card -->
+          <div style="background:#ffffff;border:2px solid #e2e8f0;padding:26px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);">
+            <div style="font-size:2rem;margin-bottom:8px;">✉️</div>
+            <h3 style="color:var(--neutral-dark);font-size:1.3rem;margin-bottom:6px;">Gmail 官方商务邮箱</h3>
+            <p style="font-size:0.85rem;color:var(--neutral-muted);line-height:1.5;margin-bottom:14px;">正式函件。适合深度品牌宣传合作、长效广告位投放、稿件授权及法律事务。</p>
+            <div style="background:#f1f5f9;padding:10px 14px;border-radius:var(--radius-md);margin-bottom:16px;font-size:1rem;font-weight:800;color:var(--neutral-dark);font-family:var(--font-mono);">
+              xintangtang888@gmail.com
+            </div>
+            <a href="mailto:xintangtang888@gmail.com" class="hero-btn hero-btn-primary" style="display:inline-block;padding:10px 20px;">
+              发送官方电子邮件 &rarr;
+            </a>
+            <div style="font-size:0.75rem;color:var(--neutral-muted);margin-top:10px;">• 所有正式邮件承诺在 24 小时内必复</div>
+          </div>
+        </div>
+
+        <h2>二、商务收录与合作准则说明</h2>
+        <ol style="margin-left:20px;line-height:1.8;font-size:0.95rem;">
+          <li><strong>机场节点收录评测申请：</strong>服务商须具备稳定的物理专线（IEPL/IPLC）或高质量 BGP 隧道中转链路，并提供至少连续 3 个月以上稳定运行的技术资质证明。</li>
+          <li><strong>客观中立评测原则：</strong>本站评测报告以实验室实测延迟、丢包率与网络吞吐为第一准绳，商业合作不得干预任何技术测速数据的真实性呈现。</li>
+          <li><strong>读者技术勘误奖励：</strong>如果您在浏览文章、教程或评测时发现任何参数失效或技术笔误，欢迎随时通过上述渠道联系我们，核实后我们将第一时间更新修正。</li>
+        </ol>
+
+        <div class="alert-box alert-info" style="margin-top:24px;">
+          <strong>免责声明提醒：</strong>Wallights 为纯技术测评与资讯分享平台，不直接对外销售任何网络代理服务。如遇具体服务商的充值到账、账号密码问题，请直接在对应服务商官网提交工单支持。
+        </div>
       `
     },
     {

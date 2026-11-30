@@ -45,6 +45,8 @@ function renderLayout({
   const relCss = getRelativePath(filePath, 'css/style.css');
   const relMainJs = getRelativePath(filePath, 'js/main.js');
   const canonicalUrl = `${DOMAIN}/${canonicalPath.replace(/^\//, '')}`;
+  const relContact = getRelativePath(filePath, 'contact/index.html');
+  const relCompare = getRelativePath(filePath, 'compare/index.html');
 
   // Nav relative links
   const navLinks = [
@@ -66,7 +68,7 @@ function renderLayout({
   const mobileNavHtml = navLinks.map(link => {
     const rel = getRelativePath(filePath, link.target);
     return `<a href="${rel}" class="mobile-nav-link">${link.label}</a>`;
-  }).join('');
+  }).join('') + `<a href="${relContact}" class="mobile-nav-link" style="color:var(--primary);font-weight:700;">💬 联络我们 (Telegram / Gmail)</a>`;
 
   // Breadcrumbs HTML
   let breadcrumbsHtml = '';
@@ -119,11 +121,9 @@ function renderLayout({
   const relHome = getRelativePath(filePath, 'index.html');
   const relRecommend = getRelativePath(filePath, 'recommend/index.html');
   const relRanking = getRelativePath(filePath, 'ranking/index.html');
-  const relCompare = getRelativePath(filePath, 'compare/index.html');
   const relGuides = getRelativePath(filePath, 'guides/index.html');
   const relBlog = getRelativePath(filePath, 'blog/index.html');
   const relAbout = getRelativePath(filePath, 'about/index.html');
-  const relContact = getRelativePath(filePath, 'contact/index.html');
   const relEditorial = getRelativePath(filePath, 'editorial-policy/index.html');
   const relPrivacy = getRelativePath(filePath, 'privacy-policy/index.html');
   const relDisclaimer = getRelativePath(filePath, 'disclaimer/index.html');
@@ -170,6 +170,41 @@ function renderLayout({
       </a>
       <nav class="nav-desktop">
         ${desktopNavHtml}
+        <div class="nav-contact-wrapper">
+          <button class="nav-contact-btn" id="headerContactBtn" type="button" aria-haspopup="true" aria-expanded="false" title="联络官方商务与技术合作">
+            <span>💬 联络我们</span>
+          </button>
+          <div class="contact-dropdown-panel" id="headerContactDropdown">
+            <div class="contact-dropdown-header">
+              <span class="contact-dropdown-badge">Business & Support</span>
+              <h4 class="contact-dropdown-title">官方商务咨询与技术联络</h4>
+              <p class="contact-dropdown-sub">欢迎机场服务商申请节点实机测速收录、商务广告洽谈及读者勘误反馈。</p>
+            </div>
+            <div class="contact-methods-list">
+              <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" class="contact-method-card contact-method-tg" title="通过 Telegram 联系我们">
+                <div class="contact-method-icon">✈️</div>
+                <div class="contact-method-info">
+                  <div class="contact-method-label">Telegram 官方即时联络</div>
+                  <div class="contact-method-val">@xintangtang</div>
+                  <span class="contact-method-tip">商务洽谈 / 节点收录 · 7×12h 即时在线</span>
+                </div>
+                <span class="contact-method-action">直达对话 &rarr;</span>
+              </a>
+              <a href="mailto:xintangtang888@gmail.com" class="contact-method-card contact-method-email" title="通过 Gmail 发送邮件">
+                <div class="contact-method-icon">✉️</div>
+                <div class="contact-method-info">
+                  <div class="contact-method-label">官方商务合作邮箱</div>
+                  <div class="contact-method-val">xintangtang888@gmail.com</div>
+                  <span class="contact-method-tip">业务合作 / 稿件投递 · 24小时内必复</span>
+                </div>
+                <span class="contact-method-action">发送邮件 &rarr;</span>
+              </a>
+            </div>
+            <div class="contact-dropdown-footer">
+              <a href="${relContact}">查看完整联系方式与合作条款 &rarr;</a>
+            </div>
+          </div>
+        </div>
       </nav>
       <div class="nav-actions">
         <a href="${relCompare}" class="btn-header-search" title="打开机场对比工具">

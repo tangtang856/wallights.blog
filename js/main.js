@@ -132,4 +132,21 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }
+
+  // 4. Header Contact Us Dropdown Toggle
+  const contactWrapper = document.querySelector('.nav-contact-wrapper');
+  const contactBtn = document.getElementById('headerContactBtn');
+  if (contactBtn && contactWrapper) {
+    contactBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      contactWrapper.classList.toggle('active');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!contactWrapper.contains(e.target)) {
+        contactWrapper.classList.remove('active');
+      }
+    });
+  }
+
 });
