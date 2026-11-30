@@ -34,8 +34,8 @@ function renderMagazineHero(top1, filePath) {
         </div>
         <div class="hero-shortcuts">
           <a href="${getRelativePath(filePath, 'ranking/overall/index.html')}" class="hero-btn hero-btn-primary">浏览 2026 综合排行榜</a>
-          <a href="${getRelativePath(filePath, 'compare/index.html')}" class="hero-btn hero-btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.3);">⚡ 在线参数对比</a>
-          <a href="${getRelativePath(filePath, 'guides/index.html')}" class="hero-btn hero-btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.3);">新手配置教程</a>
+          <a href="${getRelativePath(filePath, 'compare/index.html')}" class="hero-btn hero-btn-outline">⚡ 在线参数对比</a>
+          <a href="${getRelativePath(filePath, 'guides/index.html')}" class="hero-btn hero-btn-outline">新手配置教程</a>
         </div>
       </div>
       <div class="hero-spotlight-col">
