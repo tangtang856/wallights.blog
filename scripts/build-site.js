@@ -19,6 +19,7 @@ function renderAirportCard(ap, filePath) {
   const relReview = getRelativePath(filePath, `review/${ap.slug}/index.html`);
   const relAirport = getRelativePath(filePath, `airport/${ap.slug}/index.html`);
   const relCompare = getRelativePath(filePath, 'compare/index.html');
+  const couponHtml = ap.coupon ? `<span class="tag-badge" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;font-weight:700;">🎁 券: ${ap.coupon}</span>` : '';
 
   return `
   <div class="airport-card">
@@ -49,12 +50,14 @@ function renderAirportCard(ap, filePath) {
     </div>
     <div class="card-tags">
       <span class="tag-badge tag-verified">数据已核验 (${ap.lastVerified})</span>
+      ${couponHtml}
       <span class="tag-badge">晚高峰低丢包</span>
       <span class="tag-badge">全平台客户端</span>
     </div>
     <div class="card-actions">
       <a href="${relReview}" class="card-btn card-btn-review">深度评测</a>
-      <a href="${relAirport}" class="card-btn card-btn-direct">套餐档案</a>
+      <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="card-btn card-btn-direct">直达官网</a>
+      <a href="${relAirport}" class="card-btn card-btn-review">套餐档案</a>
       <a href="${relCompare}" class="card-btn card-btn-review" style="flex:0 0 40px;" title="加入对比">⚡</a>
     </div>
   </div>`;
@@ -125,12 +128,42 @@ function buildHomepage() {
   </section>`;
 
   // Section 5: Summary Ranking Table
+  const topAirports = [
+    airports.find(a => a.id === 'invisible'),
+    airports.find(a => a.id === 'breezenet'),
+    airports.find(a => a.id === 'flashleap'),
+    airports.find(a => a.id === 'flycat'),
+    airports.find(a => a.id === 'worryfree'),
+    airports.find(a => a.id === 'civet'),
+    airports.find(a => a.id === 'wavenet'),
+    airports.find(a => a.id === 'flyv')
+  ].filter(Boolean);
+
+  const rankingTableRows = topAirports.map((ap, idx) => {
+    const badgeClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-norm';
+    return `
+      <tr>
+        <td><span class="rank-badge ${badgeClass}">${idx + 1}</span></td>
+        <td><strong>${ap.name}</strong></td>
+        <td>${ap.lineType}</td>
+        <td><strong>${ap.currency}${ap.startingPrice}</strong> / ${ap.billingCycle}</td>
+        <td><span style="color:var(--success);font-weight:700;">¥${ap.unitPricePerGB.toFixed(3)}</span> / GB</td>
+        <td>${ap.coupon ? `<span class="tag-badge" style="background:#fff1f2;color:#be123c;">券: ${ap.coupon}</span>` : '标准折扣'}</td>
+        <td>${ap.suitableFor[0]}</td>
+        <td>
+          <a href="${getRelativePath(filePath, `review/${ap.slug}/index.html`)}" style="margin-right:8px;">评测</a>
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" style="font-weight:700;">直达</a>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
   const rankingTableHtml = `
   <section class="section-block">
     <div class="section-head">
       <div class="section-title-wrap">
         <h2 class="section-title">2026 年度机场综合排行榜</h2>
-        <p class="section-desc">综合价格、专线稳定性、设备并发与解锁能力的量化指标</p>
+        <p class="section-desc">综合价格、专线稳定性、设备并发与解锁能力的量化指标 (14家核验品牌)</p>
       </div>
       <a href="${getRelativePath(filePath, 'ranking/overall/index.html')}" class="section-more-link">完整排行榜单 &rarr;</a>
     </div>
@@ -143,62 +176,13 @@ function buildHomepage() {
             <th>线路架构</th>
             <th>月付起价</th>
             <th>折合单价</th>
-            <th>解锁能力</th>
+            <th>优惠福利</th>
             <th>适合人群</th>
             <th>操作</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><span class="rank-badge rank-1">1</span></td>
-            <td><strong>Wlink 极速专线</strong></td>
-            <td>IEPL 纯内网专线</td>
-            <td>¥25.0 / 月</td>
-            <td>¥0.208 / GB</td>
-            <td>ChatGPT全端 / Netflix 8K</td>
-            <td>商务办公 / 外服游戏 / 高稳定性</td>
-            <td><a href="${getRelativePath(filePath, 'review/wlink/index.html')}">查看评测</a></td>
-          </tr>
-          <tr>
-            <td><span class="rank-badge rank-2">2</span></td>
-            <td><strong>FlyingBird 飞鸟云</strong></td>
-            <td>BGP多线公网中转</td>
-            <td>¥15.0 / 月</td>
-            <td>¥0.150 / GB</td>
-            <td>ChatGPT / YouTube 4K</td>
-            <td>日常冲浪 / 追剧 / 轻办公</td>
-            <td><a href="${getRelativePath(filePath, 'review/flyingbird/index.html')}">查看评测</a></td>
-          </tr>
-          <tr>
-            <td><span class="rank-badge rank-3">3</span></td>
-            <td><strong>快柔加速 Kuairou</strong></td>
-            <td>公网高防隧道+混合调度</td>
-            <td>¥19.9 / 月</td>
-            <td><span style="color:var(--success);font-weight:700;">¥0.099 / GB</span></td>
-            <td>全流媒体 / 6台并发</td>
-            <td>宿舍合租 / 大流量下载</td>
-            <td><a href="${getRelativePath(filePath, 'review/kuairou/index.html')}">查看评测</a></td>
-          </tr>
-          <tr>
-            <td><span class="rank-badge rank-norm">4</span></td>
-            <td><strong>速达云 SudaCloud</strong></td>
-            <td>公网隧道+优化直连</td>
-            <td>¥9.9 / 月</td>
-            <td>¥0.124 / GB</td>
-            <td>YouTube 4K / Web AI</td>
-            <td>学生党 / 低预算 / 备用节点</td>
-            <td><a href="${getRelativePath(filePath, 'review/suda/index.html')}">查看评测</a></td>
-          </tr>
-          <tr>
-            <td><span class="rank-badge rank-norm">5</span></td>
-            <td><strong>TAG VPN</strong></td>
-            <td>全球原生住宅专线</td>
-            <td>¥99.0 / 月</td>
-            <td>¥0.495 / GB</td>
-            <td>全球90+地区 / 全流媒体</td>
-            <td>跨国出海 / 极客 / 冷门国家</td>
-            <td><a href="${getRelativePath(filePath, 'review/tag/index.html')}">查看评测</a></td>
-          </tr>
+          ${rankingTableRows}
         </tbody>
       </table>
     </div>
@@ -473,29 +457,29 @@ function buildRecommendSection() {
       slug: 'budget',
       title: '低预算平价机场精选：轻度与备用节点推荐',
       seoTitle: '低预算平价机场推荐 - 月付几元的高性价比方案 - Wallights',
-      desc: '月付 10 元左右的低价平民机场推荐，为您梳理高性价比套餐与按量付费备用方案。',
-      filter: ap => ap.startingPrice <= 20
+      desc: '月付 10 元以内的低价平民机场推荐，为您梳理高性价比套餐与按量付费备用方案。',
+      filter: ap => ap.startingPrice <= 15
     },
     {
       slug: 'premium',
       title: '高端专线机场推荐与稳定翻墙网络精选',
       seoTitle: '高端IEPL专线机场推荐与企业级节点精选 - Wallights',
       desc: '面向高要求用户的企业级 IEPL 纯内网专线节点推荐，晚高峰零丢包，低延迟游戏与商务保障。',
-      filter: ap => ap.startingPrice >= 20
+      filter: ap => ap.lineType.includes('专线') || ap.lineType.includes('IPLC') || ap.lineType.includes('IEPL')
     },
     {
       slug: 'beginner',
       title: '新手入门机场推荐：开箱即用与傻瓜式客户端支持',
       seoTitle: '新手入门机场推荐 - 一键导入与全平台小白配置指南 - Wallights',
       desc: '专为新手打造的科学上网机场精选，提供一键订阅转换与全平台图文支持。',
-      filter: ap => ['flyingbird', 'suda', 'wlink'].includes(ap.id)
+      filter: ap => ['breezenet', 'flycat', 'worryfree', 'firefly', 'flyv', 'globalcloud'].includes(ap.id)
     },
     {
       slug: 'stable',
       title: '稳定机场节点与防失联专线选购推荐',
       seoTitle: '稳定高速机场节点推荐与防失联专线解析 - Wallights',
       desc: '抗封锁能力强、多入口冗余的中转与专线节点，保障特殊敏感时期依然坚挺。',
-      filter: ap => ['wlink', 'tag', 'flyingbird'].includes(ap.id)
+      filter: ap => ['invisible', 'flashleap', 'breezenet', 'civet', 'wavenet'].includes(ap.id)
     },
     {
       slug: 'ai',
@@ -743,7 +727,7 @@ function buildAirportProfilesAndReviews() {
     contentHtml: `
       <div class="article-header">
         <h1 class="article-h1">机场资料库与服务商品牌档案</h1>
-        <p class="article-meta">更新时间：2026-03-01 · 收录品牌：5 家核心服务商</p>
+        <p class="article-meta">更新时间：2026-03-01 · 收录品牌：14 家精选核验服务商</p>
       </div>
       <div class="prose">
         <p>本档案库旨在建立透明规范的机场技术与商业数据索引，所有收录品牌均标明数据来源与最后核验时间，杜绝虚假参数。</p>
@@ -792,6 +776,10 @@ function buildAirportProfilesAndReviews() {
       <div class="prose">
         <p><strong>一句话定位：</strong>${ap.tagline}</p>
         <p>${ap.description}</p>
+        ${ap.coupon ? `<div class="alert-box alert-success"><strong>🎁 专属优惠码：</strong>结账时输入专属优惠券代码 <code style="font-weight:700;color:#15803d;background:#dcfce7;padding:2px 6px;border-radius:4px;">${ap.coupon}</code> 即可享受折上折扣抵扣。</div>` : ''}
+        <div style="margin-bottom: 24px;">
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="hero-btn hero-btn-primary">访问 ${ap.name} 官方网站 &rarr;</a>
+        </div>
 
         <h2>官方公开套餐规格</h2>
         <div class="table-responsive">
@@ -879,6 +867,10 @@ function buildAirportProfilesAndReviews() {
       <div class="prose">
         <div class="alert-box alert-info">
           <strong>一句话评测结论：</strong>${ap.tagline}。适合人群：<strong>${ap.suitableFor.join('、')}</strong>。
+        </div>
+        ${ap.coupon ? `<div class="alert-box alert-success"><strong>🎁 专属优惠码：</strong>结账时输入专属优惠码 <code style="font-weight:700;color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:4px;">${ap.coupon}</code>，享折上立减优惠！</div>` : ''}
+        <div style="margin-bottom: 24px;">
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="hero-btn hero-btn-primary">直达 ${ap.name} 官网选购 &rarr;</a>
         </div>
 
         <h2>一、品牌与网络架构背景</h2>
