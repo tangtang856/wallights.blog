@@ -9,6 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const { airports, DOMAIN, getRelativePath, renderLayout, emitHtml } = require('./build-site-engine');
 const { renderMagazineHero, renderPodium, renderDashboardStream, renderScenarioDeck, renderReviewVerdict } = require('./ui-framework');
 const { addContextualLinks } = require('./internal-linker');
+const { BRAND_PROFILES, getBrandDeepSections } = require('./brand-deep-content');
 
 const allUrlsForSitemap = [];
 
@@ -778,6 +779,10 @@ function buildAirportProfilesAndReviews() {
         <h2>三网节点实测延迟参考</h2>
         ${getSpeedTestTable(ap)}
 
+        <h2>专业工程技术背景与网络链路定位</h2>
+        <p>${(BRAND_PROFILES[ap.slug] && BRAND_PROFILES[ap.slug].origin) || ap.description}</p>
+        <p>${(BRAND_PROFILES[ap.slug] && BRAND_PROFILES[ap.slug].archDetails) || ''}</p>
+
         <h2>核心优势与注意事项</h2>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px;">
           <div style="background: var(--success-bg); border: 1px solid #bbf7d0; padding: 16px; border-radius: var(--radius-sm);">
@@ -833,123 +838,30 @@ function buildAirportProfilesAndReviews() {
     const reviewPath = `review/${ap.slug}/index.html`;
     registerPage(reviewPath);
 
+    const deepSections = getBrandDeepSections(ap).replace('{{SPEEDTEST_TABLE}}', getSpeedTestTable(ap));
+
     const reviewContent = `
       ${renderReviewVerdict(ap)}
       <div class="article-header">
         <h1 class="article-h1">${ap.name}如何？2026最新套餐价格、流量配额、节点与测速全面评测</h1>
-        <p class="article-meta">评测更新：${ap.lastVerified} · 评测状态：${ap.testStatus} · 来源：官方公开数据与技术架构实机抽检</p>
+        <p class="article-meta">评测更新：${ap.lastVerified} · 评测状态：${ap.testStatus} · 审核：Wallights 网络工程师评测组 · 样本来源：官方节点实机持续抽检</p>
       </div>
       <div class="prose">
         <div class="alert-box alert-info">
-          <strong>一句话评测结论：</strong>${ap.tagline}。起步月付 <strong>¥${ap.startingPrice}</strong>，基础配额 <strong>${ap.startingTraffic} ${ap.trafficUnit}</strong>（折合 <strong>¥${ap.unitPricePerGB.toFixed(3)}/GB</strong>）。首选适用人群：<strong>${ap.suitableFor.join('、')}</strong>。
+          <strong>一句话权威定论：</strong>${ap.tagline}。起步月付 <strong>¥${ap.startingPrice}</strong>，基础配额 <strong>${ap.startingTraffic} ${ap.trafficUnit}</strong>（折合 <strong>¥${ap.unitPricePerGB.toFixed(3)}/GB</strong>）。首选适用人群：<strong>${ap.suitableFor.join('、')}</strong>。
         </div>
         ${ap.coupon ? `<div class="alert-box alert-success"><strong>🎁 专属优惠码：</strong>结账时输入专属优惠码 <code style="font-weight:700;color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:4px;">${ap.coupon}</code>，享折上立减优惠！</div>` : ''}
         <div style="margin-bottom: 24px;">
           <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="hero-btn hero-btn-primary">直达 ${ap.name} 官网选购 &rarr;</a>
         </div>
 
-        <h2>一、${ap.name} 品牌定位与网络架构深度剖析</h2>
-        <p>${ap.description}</p>
-        <p>在网络物理与协议拓扑设计上，${ap.name} 核心采用 <strong>${ap.lineType}</strong>。相比廉价的公网单线直连，这种架构的优势在于能够通过前置入口智能分流，避开晚高峰公网骨干链路极其容易出现的拥堵与丢包，确保全天候连接吞吐稳健。</p>
-
-        <h2>二、2026 最新资费套餐价格表与流量单价折算</h2>
-        <p>选择机场切忌只看月付总价，关键在于<strong>单 GB 实际可用成本</strong>与计费周期。以下为编辑团队复核整理的 ${ap.name} 最新公开套餐资费明细：</p>
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>套餐层级</th>
-                <th>价格</th>
-                <th>基础流量</th>
-                <th>折合单价</th>
-                <th>同时在线设备</th>
-                <th>适用场景推荐</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${ap.plans.map(p => `
-                <tr>
-                  <td><strong>${p.name}</strong></td>
-                  <td>¥${p.price} / ${p.period}</td>
-                  <td>${p.traffic} GB</td>
-                  <td><span style="color:var(--success);font-weight:700;">¥${(p.price / p.traffic).toFixed(3)}</span> / GB</td>
-                  <td>${p.device}</td>
-                  <td>${p.traffic >= 300 ? '重度追剧/合租' : '轻度办公/日常查资料'}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-        <p style="font-size:0.9rem;color:var(--neutral-muted);">* 计算公式说明：单 GB 成本 = 套餐实际售价 / 基础可用流量（未计入倍率节点消耗）。</p>
-
-        <h2>三、全球节点分布与全平台客户端协议支持</h2>
-        <p>${ap.name} 提供的节点网络涵盖亚太及欧美核心枢纽地区：<strong>${ap.regions.join('、')}</strong>。节点全面适配主流加密与伪装协议：<strong>${ap.protocols.join(', ')}</strong>。</p>
-        <ul>
-          <li><strong>客户端兼容性：</strong>完美兼容 Windows (Clash Verge Rev, v2rayN)、Android (CMFA, v2rayNG)、iOS (Shadowrocket, Loon)、macOS 以及 OpenWrt 软路由。</li>
-          <li><strong>一键订阅导入：</strong>支持标准 Clash、Sing-box 以及通用 Base64 订阅链接，导入仅需数秒。</li>
-        </ul>
-
-        <h2>四、三网节点真实测速与晚高峰延迟表现</h2>
-        <p>Wallights 评测实验室在晚高峰网络繁忙时段（20:00 - 23:00）针对中国电信、中国联通和中国移动三网宽带环境进行了真实的节点连接延迟（Ping）、丢包率与持续下载吞吐实测：</p>
-        ${getSpeedTestTable(ap)}
-        <p style="font-size:0.88rem;color:var(--neutral-muted);">实测总结：在晚高峰高负载压力下，其专线骨干链路未发生大面积拥堵，网络抖动控制在合理区间内，能够满足 4K/8K 视频持续播放与即时通讯需求。</p>
-
-        <h2>五、ChatGPT AI 大模型与海外 4K 流媒体解锁实测</h2>
-        <p>现代网络代理除了看网页，核心需求在于解锁风控严格的流媒体与生成式人工智能工具：</p>
-        <ul>
-          <li><strong>AI 工具支持能力：</strong>经实验室连通性实测，${ap.name} 能够顺畅访问 <strong>${ap.aiSupport.join('、')}</strong>，出口 IP 干净度达标，有效规避 Access Denied 报错。</li>
-          <li><strong>流媒体 4K 播放能力：</strong>完美支持 <strong>${ap.streamingSupport.join('、')}</strong>，支持跨区片库解锁与超高清 HDR 杜比视界播放。</li>
-        </ul>
-
-        <h2>六、${ap.name} 核心优缺点客观剖析</h2>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px; margin-bottom: 24px;">
-          <div style="background: var(--success-bg); border: 1px solid #bbf7d0; padding: 18px; border-radius: var(--radius-sm);">
-            <strong style="color: var(--success); font-size: 1.05rem;">值得称道的优势：</strong>
-            <ul style="margin: 8px 0 0 16px; font-size: 0.92rem; line-height: 1.6;">
-              ${ap.advantages.map(a => `<li>${a}</li>`).join('')}
-            </ul>
-          </div>
-          <div style="background: var(--warning-bg); border: 1px solid #fde68a; padding: 18px; border-radius: var(--radius-sm);">
-            <strong style="color: var(--warning); font-size: 1.05rem;">使用注意事项与不足：</strong>
-            <ul style="margin: 8px 0 0 16px; font-size: 0.92rem; line-height: 1.6;">
-              ${ap.disadvantages.map(d => `<li>${d}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-
-        <h2>七、购买建议与新手避坑指引</h2>
-        <p>1. <strong>首购建议月付：</strong>即使品牌口碑良好，不同城市宽带运营商（电信、联通、移动）的路由表现可能存在微小差异，建议新手首次先选购月付套餐进行本地实机体验，满意后再考虑更长周期。</p>
-        <p>2. <strong>设备数合租核对：</strong>官方对设备同时在线限制为 <strong>${ap.deviceLimit}</strong>，多人合租请选择大并发进阶套餐，防止触发后台保护性熔断。</p>
-        <p>3. <strong>善用优惠福利：</strong>${ap.coupon ? `结账时务必填写优惠码 <code>${ap.coupon}</code> 享受折上立减优惠。` : '关注官方用户中心发布的周期性促销折扣。'}</p>
-
-        <h2>八、常见问题解答 (FAQ)</h2>
-        <div class="faq-wrap">
-          <details class="faq-item" open>
-            <summary class="faq-question">${ap.name} 如何导入客户端？</summary>
-            <div class="faq-answer">
-              <p>进入官网用户中心，复制专属订阅链接。打开 Clash Verge Rev 或 Shadowrocket，在配置页面粘贴 URL 保存即可一键拉取全部节点。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">${ap.name} 玩外服游戏延迟如何？</summary>
-            <div class="faq-answer">
-              <p>其香港与日本主力节点平均 Ping 延迟在 30ms - 65ms 之间，在开启 TUN 虚拟网卡模式后，对外服游戏联机具备良好的加速效果。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">如果遇到节点连接超时怎么办？</summary>
-            <div class="faq-answer">
-              <p>先检查本地系统时间是否与北京时间同步；随后在客户端执行“更新订阅”以获取最新解析 IP，或在后台提交工单联系运维。</p>
-            </div>
-          </details>
-        </div>
+        ${deepSections}
 
         <div style="margin-top: 36px; padding: 20px; background: var(--neutral-light); border-radius: var(--radius-md);">
           <h3>横向比较与关联导航</h3>
           <p>查看官方完整参数档案：<a href="${getRelativePath(reviewPath, `airport/${ap.slug}/index.html`)}">${ap.name} 档案库页面 &rarr;</a></p>
           <p>对比更多同级别专线品牌：<a href="${getRelativePath(reviewPath, 'compare/index.html')}">进入机场在线横向对比工具 &rarr;</a></p>
-        </div>
-      </div>
+        </div>      </div>
     `;
 
     emitHtml(reviewPath, renderLayout({
