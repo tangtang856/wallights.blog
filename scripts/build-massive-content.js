@@ -357,7 +357,7 @@ function updateGuidesIndex() {
     </div>
   `;
 
-  const contentHtml = addContextualLinks(rawHtml, filePath);
+  const contentHtml = rawHtml;
 
   emitHtml(filePath, renderLayout({
     filePath,
@@ -411,7 +411,7 @@ function updateBlogIndex() {
     </div>
   `;
 
-  const contentHtml = addContextualLinks(rawHtml, filePath);
+  const contentHtml = rawHtml;
 
   emitHtml(filePath, renderLayout({
     filePath,

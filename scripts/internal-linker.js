@@ -1,12 +1,16 @@
 /**
  * Wallights.blog - Intelligent Internal Linker Engine
- * Automatically enriches text with contextual relative internal links.
+ * Strictly avoids nested <a> tags and avoids catalog pages.
  */
 
 const { getRelativePath } = require('./build-site-engine');
 
 function addContextualLinks(html, currentFilePath) {
-  // Target keywords and their canonical relative targets
+  // If catalog index page, do not perform contextual linking
+  if (currentFilePath.endsWith('/index.html') && (currentFilePath.startsWith('guides/index') || currentFilePath.startsWith('blog/index'))) {
+    return html;
+  }
+
   const linkRules = [
     { text: '微风网络', target: 'review/breezenet/index.html' },
     { text: '暮光网络', target: 'review/twilight/index.html' },
@@ -25,22 +29,24 @@ function addContextualLinks(html, currentFilePath) {
     { text: '机场推荐', target: 'recommend/index.html' }
   ];
 
-  let result = html;
+  // Only replace inside <p>...</p> tags to avoid touching headers, cards or existing links
+  return html.replace(/<p([^>]*)>([\s\S]*?)<\/p>/gi, (match, attrs, innerText) => {
+    // If paragraph already contains <a>, be extremely careful or skip
+    let pContent = innerText;
 
-  linkRules.forEach(rule => {
-    const relUrl = getRelativePath(currentFilePath, rule.target);
-    // Avoid self-linking
-    if (currentFilePath === rule.target) return;
+    linkRules.forEach(rule => {
+      if (currentFilePath === rule.target) return;
+      const relUrl = getRelativePath(currentFilePath, rule.target);
 
-    // Replace first occurrence outside of HTML tags or existing links
-    // A safe regex that matches keyword not already inside <a>...</a>
-    const regex = new RegExp(`(?<!<[^>]*)(?<!<a[^>]*>)(${rule.text})(?![^<]*<\\/a>)`, '');
-    if (regex.test(result)) {
-      result = result.replace(regex, `<a href="${relUrl}" class="inline-internal-link" title="了解更多关于 $1 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">$1</a>`);
-    }
+      // Match keyword only if not inside an <a> tag
+      const safeRegex = new RegExp(`(?<!<[^>]*)(${rule.text})(?![^<]*<\\/a>)`, '');
+      if (safeRegex.test(pContent) && !pContent.includes(`href="${relUrl}"`)) {
+        pContent = pContent.replace(safeRegex, `<a href="${relUrl}" class="inline-internal-link" title="了解更多关于 $1 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">$1</a>`);
+      }
+    });
+
+    return `<p${attrs}>${pContent}</p>`;
   });
-
-  return result;
 }
 
 module.exports = {

@@ -155,8 +155,8 @@
     <p>在当前科学上网机场市场良莠不齐、“三个月跑路”频发的乱象中，灵猫 Civet 坚持以透明化运营与技术为驱动，建立了完善的运维监控系统与全天候机房容灾机制。无论是客服工单响应速度，还是重大节点突发故障时的快速修复能力，在业内均享有高度认可的专业口碑。</p>
 
     <h2>二、底层网络物理拓扑、骨干内网与加密协议深度解密</h2>
-    <p>灵猫全线部署高端 IPLC 高速专线，主干带宽冗余高达 300%。即使在行业敏感时期或极端外部网络波动时，灵猫也能通过预设的多备份专线通道在毫秒级内完成自动切换，确保业务连续性不中断。</p>
-    <p>从现代计算机网络工程角度剖析，不同于使用廉价公网单线直连（Direct Transit）的低质服务，灵猫 Civet 在底层投入了重金搭建的 <strong>IPLC 高速专线</strong>，在物理层面上彻底规避了晚高峰公网骨干互联点（163/CT-CN2 瓶颈点）的严重拥塞。其数据封装采用业内领先的 <strong><a href="../../glossary/shadowsocks/index.html" class="inline-internal-link" title="了解更多关于 Shadowsocks 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Shadowsocks</a>, Trojan</strong> 协议，在保障端到端高强度加密防中间人嗅探的同时，极大缩短了 TLS 握手握期（0-RTT 快速重连），即使在弱网移动网络环境下切换 Wi-Fi/5G，也能实现几乎无感知的断线秒级重连。</p>
+    <p>灵猫全线部署高端 <a href="../../glossary/iplc-iepl/index.html" class="inline-internal-link" title="了解更多关于 IPLC 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">IPLC</a> 高速专线，主干带宽冗余高达 300%。即使在行业敏感时期或极端外部网络波动时，灵猫也能通过预设的多备份专线通道在毫秒级内完成自动切换，确保业务连续性不中断。</p>
+    <p>从现代计算机网络工程角度剖析，不同于使用廉价公网单线直连（Direct Transit）的低质服务，灵猫 Civet 在底层投入了重金搭建的 <strong><a href="../../glossary/iplc-iepl/index.html" class="inline-internal-link" title="了解更多关于 IPLC 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">IPLC</a> 高速专线</strong>，在物理层面上彻底规避了晚高峰公网骨干互联点（163/CT-CN2 瓶颈点）的严重拥塞。其数据封装采用业内领先的 <strong><a href="../../glossary/shadowsocks/index.html" class="inline-internal-link" title="了解更多关于 Shadowsocks 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Shadowsocks</a>, Trojan</strong> 协议，在保障端到端高强度加密防中间人嗅探的同时，极大缩短了 TLS 握手握期（0-RTT 快速重连），即使在弱网移动网络环境下切换 Wi-Fi/5G，也能实现几乎无感知的断线秒级重连。</p>
 
     <h2>三、2026 最新资费套餐价格表与流量单价性价比精算</h2>
     <p>选择机场切忌只看表面月付总价，关键在于计算<strong>“实际每 GB 可用流量单价”</strong>以及套餐所包含的隐形附加值（如并发设备数、独享原生 IP 权等）。以下为评测团队实机复核整理的 灵猫 Civet 2026 年度公开套餐明细：</p>
@@ -296,7 +296,7 @@
     <div style="background:#f8fafc;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:20px;margin:20px 0;">
       <h4 style="margin-bottom:10px;font-size:1.05rem;color:var(--neutral-dark);">⚡ 专业配置调优建议（让体验再提升 30%）：</h4>
       <ol style="margin-left:18px;font-size:0.9rem;line-height:1.7;">
-        <li><strong>启用 TUN 虚拟网卡模式：</strong>在 Windows（<a href="../../guides/windows-clash-verge-rev/index.html" class="inline-internal-link" title="了解更多关于 Clash Verge 的信息" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Clash Verge</a> Rev）与 macOS 下强烈建议安装虚拟网卡驱动并开启 TUN 模式，可实现全系统包括终端命令行、Git、Docker、游戏客户端的全局代理分流。</li>
+        <li><strong>启用 TUN 虚拟网卡模式：</strong>在 Windows（Clash Verge Rev）与 macOS 下强烈建议安装虚拟网卡驱动并开启 TUN 模式，可实现全系统包括终端命令行、Git、Docker、游戏客户端的全局代理分流。</li>
         <li><strong>DNS 解析模式推荐 Fake-IP：</strong>将客户端 DNS 增强模式设置为 Fake-IP，由远程代理节点直接负责最终域名的解析，彻底根除本地运营商恶意的 DNS 污染与 DNS 泄露风险。</li>
         <li><strong>分流规则集优化：</strong>导入第三方经典 GeoIP 与 GeoSite 规则集，确保国内常用软件（微信、QQ、淘宝、京东、网易云音乐等）不消耗专线流量直连，兼顾速度与省流量。</li>
       </ol>
