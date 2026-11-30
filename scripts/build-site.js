@@ -127,17 +127,8 @@ function buildHomepage() {
     </div>
   </section>`;
 
-  // Section 5: Summary Ranking Table
-  const topAirports = [
-    airports.find(a => a.id === 'invisible'),
-    airports.find(a => a.id === 'breezenet'),
-    airports.find(a => a.id === 'flashleap'),
-    airports.find(a => a.id === 'flycat'),
-    airports.find(a => a.id === 'worryfree'),
-    airports.find(a => a.id === 'civet'),
-    airports.find(a => a.id === 'wavenet'),
-    airports.find(a => a.id === 'flyv')
-  ].filter(Boolean);
+  // Section 5: Summary Ranking Table (Strictly follows user's 1-14 designated order)
+  const topAirports = airports;
 
   const rankingTableRows = topAirports.map((ap, idx) => {
     const badgeClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-norm';
@@ -647,6 +638,7 @@ function buildRankingSection() {
           <td>${ap.suitableFor[0]}</td>
           <td>
             <a href="${getRelativePath(pagePath, `review/${ap.slug}/index.html`)}">深度评测</a>
+            <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" style="margin-left:8px;font-weight:700;">直达</a>
           </td>
         </tr>
       `;
