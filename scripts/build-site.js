@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const { airports, DOMAIN, getRelativePath, renderLayout, emitHtml } = require('./build-site-engine');
+const { renderMagazineHero, renderPodium, renderDashboardStream, renderScenarioDeck, renderReviewVerdict } = require('./ui-framework');
 
 const allUrlsForSitemap = [];
 
@@ -70,20 +71,8 @@ function buildHomepage() {
   const filePath = 'index.html';
   registerPage(filePath);
 
-  const heroHtml = `
-  <section class="hero-box">
-    <span class="hero-tag">2026 年度评测与选型指南</span>
-    <h1 class="hero-title">优质机场推荐与稳定节点选购导航</h1>
-    <p class="hero-subtitle">
-      面向科研学术、海外流媒体、外贸出海与跨境 AI 开发的客观测评平台。针对 <strong>梯子推荐、高性价比机场、VPN 与机场节点</strong> 进行多维度线路实测，拒绝虚标跑路，提供真实 transparent 的选型建议。
-    </p>
-    <div class="hero-shortcuts">
-      <a href="${getRelativePath(filePath, 'recommend/index.html')}" class="hero-btn hero-btn-primary">浏览精选机场推荐</a>
-      <a href="${getRelativePath(filePath, 'ranking/overall/index.html')}" class="hero-btn hero-btn-outline">查看综合排行榜</a>
-      <a href="${getRelativePath(filePath, 'compare/index.html')}" class="hero-btn hero-btn-outline">⚡ 机场横向参数对比</a>
-      <a href="${getRelativePath(filePath, 'guides/index.html')}" class="hero-btn hero-btn-outline">新手配置教程</a>
-    </div>
-  </section>`;
+  // Section 2: Magazine Hero Split
+  const heroHtml = renderMagazineHero(airports[0], filePath);
 
   // Section 3: Quick Answer
   const quickAnswerHtml = `
@@ -112,115 +101,14 @@ function buildHomepage() {
     </div>
   </section>`;
 
-  // Section 4: Featured Airports
-  const featuredCardsHtml = `
-  <section class="section-block">
-    <div class="section-head">
-      <div class="section-title-wrap">
-        <h2 class="section-title">精选优质机场节点推荐</h2>
-        <p class="section-desc">已核验官方资质、线路可用性及晚高峰流媒体支持表现的可靠品牌</p>
-      </div>
-      <a href="${getRelativePath(filePath, 'recommend/index.html')}" class="section-more-link">查看全部推荐 &rarr;</a>
-    </div>
-    <div class="airports-grid">
-      ${airports.map(ap => renderAirportCard(ap, filePath)).join('')}
-    </div>
-  </section>`;
+  // Section 4: Podium Top 3 Showcase (Replaces duplicate cards)
+  const podiumHtml = renderPodium(airports.slice(0, 3), filePath);
 
-  // Section 5: Summary Ranking Table (Strictly follows user's 1-14 designated order)
-  const topAirports = airports;
+  // Section 5: Dashboard Console Stream (Ranks 4 - 14, replaces old table)
+  const dashboardConsoleHtml = renderDashboardStream(airports.slice(3), filePath);
 
-  const rankingTableRows = topAirports.map((ap, idx) => {
-    const badgeClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-norm';
-    return `
-      <tr>
-        <td><span class="rank-badge ${badgeClass}">${idx + 1}</span></td>
-        <td><strong>${ap.name}</strong></td>
-        <td>${ap.lineType}</td>
-        <td><strong>${ap.currency}${ap.startingPrice}</strong> / ${ap.billingCycle}</td>
-        <td><span style="color:var(--success);font-weight:700;">¥${ap.unitPricePerGB.toFixed(3)}</span> / GB</td>
-        <td>${ap.coupon ? `<span class="tag-badge" style="background:#fff1f2;color:#be123c;">券: ${ap.coupon}</span>` : '标准折扣'}</td>
-        <td>${ap.suitableFor[0]}</td>
-        <td>
-          <a href="${getRelativePath(filePath, `review/${ap.slug}/index.html`)}" style="margin-right:8px;">评测</a>
-          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" style="font-weight:700;">直达</a>
-        </td>
-      </tr>
-    `;
-  }).join('');
-
-  const rankingTableHtml = `
-  <section class="section-block">
-    <div class="section-head">
-      <div class="section-title-wrap">
-        <h2 class="section-title">2026 年度机场综合排行榜</h2>
-        <p class="section-desc">综合价格、专线稳定性、设备并发与解锁能力的量化指标 (14家核验品牌)</p>
-      </div>
-      <a href="${getRelativePath(filePath, 'ranking/overall/index.html')}" class="section-more-link">完整排行榜单 &rarr;</a>
-    </div>
-    <div class="table-responsive">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>综合排名</th>
-            <th>机场品牌</th>
-            <th>线路架构</th>
-            <th>月付起价</th>
-            <th>折合单价</th>
-            <th>优惠福利</th>
-            <th>适合人群</th>
-            <th>操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rankingTableRows}
-        </tbody>
-      </table>
-    </div>
-  </section>`;
-
-  // Section 6: Categorized Navigation
-  const categoryPortalHtml = `
-  <section class="section-block">
-    <div class="section-head">
-      <div class="section-title-wrap">
-        <h2 class="section-title">按使用场景与核心需求筛选</h2>
-        <p class="section-desc">根据您的网络预算与具体业务目标定位最匹配的节点服务</p>
-      </div>
-    </div>
-    <div class="category-feature-grid">
-      <a href="${getRelativePath(filePath, 'recommend/budget/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">💰</div>
-        <h3 class="cat-title">低预算与平价专区</h3>
-        <p class="cat-desc">月付 10 元左右的实惠平民机场，适合查资料、查阅文献与备用双节点策略。</p>
-      </a>
-      <a href="${getRelativePath(filePath, 'recommend/premium/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">🚀</div>
-        <h3 class="cat-title">高端稳定 IEPL 专线</h3>
-        <p class="cat-desc">全程内网专线不走公网防火墙，告别晚高峰波动，超低抖动游戏加速首选。</p>
-      </a>
-      <a href="${getRelativePath(filePath, 'recommend/beginner/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">🔰</div>
-        <h3 class="cat-title">新手友好免折腾</h3>
-        <p class="cat-desc">提供一键订阅转换、全平台详细图文教程与傻瓜式客户端配置支持。</p>
-      </a>
-      <a href="${getRelativePath(filePath, 'recommend/stable/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">🛡️</div>
-        <h3 class="cat-title">防失联高可用专区</h3>
-        <p class="cat-desc">多入口冗余容灾调度，特殊敏感时期依然坚挺稳定在线的高可靠节点。</p>
-      </a>
-      <a href="${getRelativePath(filePath, 'recommend/ai/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">🤖</div>
-        <h3 class="cat-title">ChatGPT & AI 专用</h3>
-        <p class="cat-desc">原生住宅与商业干净 IP，杜绝 Access Denied 报错，顺畅使用 Claude 与 Sora。</p>
-      </a>
-      <a href="${getRelativePath(filePath, 'recommend/streaming/index.html')}" class="cat-feature-card">
-        <div class="cat-icon">🎬</div>
-        <h3 class="cat-title">4K 极速流媒体解锁</h3>
-        <p class="cat-desc">专线针对 Netflix、Disney+、HBO Max、YouTube 4K 进行动态域名解锁维护。</p>
-      </a>
-    </div>
-  </section>`;
+  // Section 6: Categorized Scenario Decision Deck
+  const categoryPortalHtml = renderScenarioDeck(filePath);
 
   // Section 7: Compare Tool Entry
   const compareEntryHtml = `
@@ -349,8 +237,8 @@ function buildHomepage() {
   const contentHtml = `
     ${heroHtml}
     ${quickAnswerHtml}
-    ${featuredCardsHtml}
-    ${rankingTableHtml}
+    ${podiumHtml}
+    ${dashboardConsoleHtml}
     ${categoryPortalHtml}
     ${compareEntryHtml}
     ${guidesAndArticlesHtml}
@@ -932,6 +820,7 @@ function buildAirportProfilesAndReviews() {
     registerPage(reviewPath);
 
     const reviewContent = `
+      ${renderReviewVerdict(ap)}
       <div class="article-header">
         <h1 class="article-h1">${ap.name}如何？2026最新套餐价格、流量配额、节点与测速全面评测</h1>
         <p class="article-meta">评测更新：${ap.lastVerified} · 评测状态：${ap.testStatus} · 来源：官方公开数据与技术架构实机抽检</p>
