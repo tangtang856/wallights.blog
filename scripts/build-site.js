@@ -271,64 +271,179 @@ function buildRecommendSection() {
 
   const hubContent = `
     <div class="article-header">
-      <h1 class="article-h1">稳定高速梯子推荐与科学上网节点精选</h1>
-      <p class="article-meta">更新时间：2026-03-01 · 审核团队：Wallights 评测实验室 · 类别：选型指南</p>
+      <span class="tag-badge" style="background:var(--primary-light);color:var(--primary);font-weight:700;margin-bottom:10px;display:inline-block;">2026 年度选型指南</span>
+      <h1 class="article-h1">科学上网机场多场景选型指南：按需精准匹配最优节点</h1>
+      <p class="article-meta">更新时间：2026-03-01 · 审核团队：Wallights 网络评测工程组 · 核心使命：拒绝盲目跟风，按真实业务场景决策</p>
     </div>
+
     <div class="prose">
-      <p>在当今数字化办公、科研文献检索与全球流媒体娱乐时代，寻找一个<strong>稳定、低延迟且不跑路的优质机场节点</strong>是许多网络用户的核心诉求。本聚合中心从数以百计的服务商中，筛选出具有代表性、运营时间长且技术架构扎实的品牌，帮助您迅速定位适合自己的网络方案。</p>
-      
+      <p class="article-lead" style="font-size:1.1rem;color:var(--neutral-dark);font-weight:500;line-height:1.75;">
+        在面对市场上百家机场服务商时，很多用户容易陷入<strong>“看别人推荐哪个就买哪个”</strong>的误区。实际上，网络代理服务具有极强的本地运营商差异与场景专用性：看 4K 追剧与外服联机对网络抖动（Jitter）的容忍度完全不同，ChatGPT 对出口 IP 纯净度的要求与普通文献查阅也有天壤之别。
+      </p>
+
       <div class="alert-box alert-info">
-        <strong>选型建议：</strong>如果您是初次购买，推荐先从<strong>低预算平价专区</strong>或<strong>新手友好专区</strong>选择支持月付的套餐；如果您从事跨境商务或外服游戏，请直接参考<strong>高端专线推荐</strong>。
+        <strong>选型核心原则：</strong>本指南不搞泛泛的无差别陈列，而是从您的<strong>【真实预算区间】、【核心使用场景】、【宽带运营商拓扑】与【终端设备环境】</strong>四大客观维度出发，帮助您在 3 分钟内精准筛选出最契合自身业务的节点服务商。
       </div>
 
-      <h2>精选机场推荐总览</h2>
-      <div class="airports-grid" style="margin-top: 20px;">
-        ${airports.map(ap => renderAirportCard(ap, hubPath)).join('')}
+      <h2>一、五步科学选型决策树：快速锁定目标方案</h2>
+      <div style="background:#ffffff;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:24px;margin:20px 0;box-shadow:var(--shadow-sm);">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">1</div>
+            <div>
+              <strong style="font-size:1.05rem;color:var(--neutral-dark);">明确网络预算与使用频次</strong>
+              <p style="font-size:0.88rem;color:var(--neutral-muted);margin-top:2px;">• 轻度查资料/备用应急：首选月付 ¥5~¥10 左右的平民专区。<br>• 每日主力工作/高画质追剧：推荐月付 ¥15~¥25 左右的高性价比专线。<br>• 跨境商务/外贸多店铺/金融交易：建议选购 ¥25 以上带独立原生 IP 的企业级纯专线。</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">2</div>
+            <div>
+              <strong style="font-size:1.05rem;color:var(--neutral-dark);">核验主要业务对网络特性的敏感度</strong>
+              <p style="font-size:0.88rem;color:var(--neutral-muted);margin-top:2px;">• 外服联机游戏：核心看 NAT Fullcone 质量与往返 Ping 抖动（推荐 IPLC 专线）。<br>• ChatGPT / Claude / Gemini：核心看海外落地机房风控与原生住宅属性（推荐纯净出口）。<br>• 4K/8K 视频流媒体：核心看晚高峰单线程带宽吞吐与超大流量配额。</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">3</div>
+            <div>
+              <strong style="font-size:1.05rem;color:var(--neutral-dark);">检查本地运营商与跨网入口适配</strong>
+              <p style="font-size:0.88rem;color:var(--neutral-muted);margin-top:2px;">中国电信、中国联通与中国移动的骨干网出口差异巨大。优先选择在国内前置节点部署了 <strong>多入口 BGP 智能就近解析</strong> 的品牌，可彻底根除跨运营商互联引发的高延迟。</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">4</div>
+            <div>
+              <strong style="font-size:1.05rem;color:var(--neutral-dark);">统计同时在线设备数与家庭合租需求</strong>
+              <p style="font-size:0.88rem;color:var(--neutral-muted);margin-top:2px;">单人手机+电脑一般 2~3 台设备即可；若有家庭软路由、电视盒子或合租场景，须挑选允许 4~8 台设备并发的高阶套餐，防止触发自动风控阻断。</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">5</div>
+            <div>
+              <strong style="font-size:1.05rem;color:var(--neutral-dark);">首购严格遵守“月付检验”黄金法则</strong>
+              <p style="font-size:0.88rem;color:var(--neutral-muted);margin-top:2px;">无论宣传多么天花乱坠，首次使用必须先购买月付周期。在本地设备完整测试 1~2 周晚高峰表现满意后，再考虑季付或年付以享受长周期折扣。</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <h2 style="margin-top: 40px;">核心分类专题导航</h2>
-      <div class="category-feature-grid">
+      <h2>二、按使用场景直达细分推荐专区</h2>
+      <p>为了让不同需求的用户快速定位专属资源，我们将 14 家已核验品牌细分归类至以下 6 大场景推荐专区：</p>
+
+      <div class="category-feature-grid" style="margin-top: 18px; margin-bottom: 30px;">
         <a href="${getRelativePath(hubPath, 'recommend/budget/index.html')}" class="cat-feature-card">
           <div class="cat-icon">💰</div>
-          <h3 class="cat-title">低预算平价机场</h3>
-          <p class="cat-desc">月付 10 元左右的经济型套餐，适合学生党与轻度冲浪。</p>
+          <h3 class="cat-title">低预算与平价专区</h3>
+          <p class="cat-desc">月付 10 元左右的实惠方案，适合学生党、查资料与常备备用双节点。<br><strong>核心推荐：</strong>微风网络 (¥8/月)、飞V (¥4.9/月)</p>
         </a>
         <a href="${getRelativePath(hubPath, 'recommend/premium/index.html')}" class="cat-feature-card">
           <div class="cat-icon">🚀</div>
-          <h3 class="cat-title">高端稳定专线</h3>
-          <p class="cat-desc">企业级 IEPL 纯内网专线，晚高峰零拥堵，外服游戏低延迟。</p>
+          <h3 class="cat-title">高端稳定 IEPL 专线</h3>
+          <p class="cat-desc">企业级纯内网物理专线，全程不经公网防火墙，晚高峰 0 丢包。<br><strong>核心推荐：</strong>微风网络、闪跃纯专线、隐形人</p>
         </a>
         <a href="${getRelativePath(hubPath, 'recommend/beginner/index.html')}" class="cat-feature-card">
           <div class="cat-icon">🔰</div>
-          <h3 class="cat-title">新手入门友好</h3>
-          <p class="cat-desc">一键导入订阅，支持 Windows / Android / iOS 全平台小白教程。</p>
+          <h3 class="cat-title">新手入门与免折腾</h3>
+          <p class="cat-desc">专属客户工单支持，提供全平台客户端一键导入与手把手图文指南。<br><strong>核心推荐：</strong>微风网络、梯子云、灵动云</p>
         </a>
         <a href="${getRelativePath(hubPath, 'recommend/stable/index.html')}" class="cat-feature-card">
           <div class="cat-icon">🛡️</div>
           <h3 class="cat-title">防失联稳定优先</h3>
-          <p class="cat-desc">多入口异地容灾架构，特殊时期持续在线。</p>
+          <p class="cat-desc">BGP Anycast 多入口异地灾备拓扑，敏感时期保持全天候在线。<br><strong>核心推荐：</strong>暮光网络、灵猫专线</p>
         </a>
         <a href="${getRelativePath(hubPath, 'recommend/ai/index.html')}" class="cat-feature-card">
           <div class="cat-icon">🤖</div>
           <h3 class="cat-title">ChatGPT & AI 专用</h3>
-          <p class="cat-desc">原生干净商业 IP，稳定访问 Claude、OpenAI 与 Midjourney。</p>
+          <p class="cat-desc">高纯净度原生海外机房 IP 落地，避免 Cloudflare 循环验证与账号封控。<br><strong>核心推荐：</strong>暮光网络、跨界云、灵猫</p>
         </a>
         <a href="${getRelativePath(hubPath, 'recommend/streaming/index.html')}" class="cat-feature-card">
           <div class="cat-icon">🎬</div>
-          <h3 class="cat-title">流媒体 4K 解锁</h3>
-          <p class="cat-desc">原生解锁 Netflix、Disney+、HBO Max，告别锁区烦恼。</p>
+          <h3 class="cat-title">4K 流媒体与追剧大流量</h3>
+          <p class="cat-desc">月配额数百 GB 充裕大流量，原生解锁 Netflix 全球片库与 Disney+。<br><strong>核心推荐：</strong>飞猫云、萤火虫、浪网</p>
         </a>
+      </div>
+
+      <h2>三、用户人群画像与精准匹配决策矩阵</h2>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>人群类别</th>
+              <th>核心诉求痛点</th>
+              <th>最匹配的链路架构</th>
+              <th>首选推荐品牌</th>
+              <th>起步月付</th>
+              <th>深度评测</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>学生党 / 轻度科研</strong></td>
+              <td>查 Google 学术、查重、预算极低</td>
+              <td>平民专线 / 优质中转</td>
+              <td><strong>微风网络 / 飞V</strong></td>
+              <td>¥4.9 ~ ¥8</td>
+              <td><a href="${getRelativePath(hubPath, 'review/breezenet/index.html')}">查看评测</a></td>
+            </tr>
+            <tr>
+              <td><strong>海外 4K 追剧达人</strong></td>
+              <td>长视频不转圈、流媒体跨区、大流量</td>
+              <td>大带宽中转 / 混合专线</td>
+              <td><strong>飞猫云 / 萤火虫</strong></td>
+              <td>¥7 ~ ¥8</td>
+              <td><a href="${getRelativePath(hubPath, 'review/flycat/index.html')}">查看评测</a></td>
+            </tr>
+            <tr>
+              <td><strong>跨国外企 / 商务办公</strong></td>
+              <td>Zoom 视频不卡顿、Teams 协作稳定</td>
+              <td>Anycast BGP 纯专线</td>
+              <td><strong>暮光网络 / 灵猫</strong></td>
+              <td>¥18 ~ ¥25</td>
+              <td><a href="${getRelativePath(hubPath, 'review/twilight/index.html')}">查看评测</a></td>
+            </tr>
+            <tr>
+              <td><strong>外服电竞联机玩家</strong></td>
+              <td>Apex/Steam/暴雪战网低 Ping、0 丢包</td>
+              <td>IPLC 物理直连纯专线</td>
+              <td><strong>闪跃 / 无忧链接</strong></td>
+              <td>¥19 ~ ¥24</td>
+              <td><a href="${getRelativePath(hubPath, 'review/flashleap/index.html')}">查看评测</a></td>
+            </tr>
+            <tr>
+              <td><strong>出海电商 / TikTok 直播</strong></td>
+              <td>防关联、住宅纯净 IP、多账号运营</td>
+              <td>全专线纯净 IP 池</td>
+              <td><strong>跨界云 / 隐形人</strong></td>
+              <td>¥20 ~ ¥24</td>
+              <td><a href="${getRelativePath(hubPath, 'review/kuajie/index.html')}">查看评测</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>四、购买机场前必看的 4 大避坑黄金法则</h2>
+      <ol style="margin-left: 20px; line-height: 1.8; font-size: 0.95rem;">
+        <li><strong>坚决警惕超低价“永久套餐 / 传家宝”：</strong>任何声称“¥99 买断永久 1000G”的服务商，其商业模式无法维持长期高昂的专线带宽租金，95% 以上在半年内卷款跑路。</li>
+        <li><strong>注意节点倍率计算陷阱：</strong>某些机场标称 1000G 流量，但晚高峰可用节点均为 3x~5x 高倍率，实际可用流量缩水为两三百 G。选购时务必核实标准 1.0x 倍率节点的可用比例。</li>
+        <li><strong>警惕廉价公网直连冒充“专线”：</strong>普通直连服务器容易受公网拥塞和防火墙 QoS 干扰。真正的 IPLC/IEPL 内网专线在晚高峰长 ping 丢包率应维持在 0.5% 以下。</li>
+        <li><strong>常备第二应急节点策略：</strong>网络链路受外部国际海底光缆维护等不可抗力影响，重要业务用户建议同时配置一个主力专线和一个低月付平民备用节点，实现 100% 容灾。</li>
+      </ol>
+
+      <div style="margin-top: 36px; padding: 22px; background: var(--neutral-light); border-radius: var(--radius-md);">
+        <h3>更多专业比选工具</h3>
+        <p>• 想要横向对比 2~4 家机场的具体参数？请使用：<a href="${getRelativePath(hubPath, 'compare/index.html')}">在线机场横向参数对比工具 &rarr;</a></p>
+        <p>• 想要查看基于实测数据的量化排行榜？请阅读：<a href="${getRelativePath(hubPath, 'ranking/overall/index.html')}">2026 年度机场综合排行榜 &rarr;</a></p>
+        <p>• 购买节点后不知道如何配置客户端？请参考：<a href="${getRelativePath(hubPath, 'guides/index.html')}">全平台客户端保姆级新手配置教程 &rarr;</a></p>
       </div>
     </div>
   `;
 
   emitHtml(hubPath, renderLayout({
     filePath: hubPath,
-    title: '高速稳定梯子推荐与科学上网节点导航 - Wallights',
-    description: '精选2026年稳定高速梯子与机场节点推荐，涵盖IEPL专线、平价套餐、流媒体解锁与全平台客户端支持，助您快速选购心仪节点。',
-    keywords: '梯子推荐, 机场推荐, 科学上网节点, 稳定机场, vpn推荐, 机场节点导航',
+    title: '机场选型指南与需求匹配矩阵 - 拒绝盲目跟风的科学选购方案 - Wallights',
+    description: '不同于泛泛的参数罗列，本专区从真实网络预算、核心业务场景（科研/AI/4K追剧/游戏联机）及设备环境出发，为您提供系统化、可落地的科学上网选型决策树与精选推荐。',
+    keywords: '机场选型指南, 科学上网选型, 节点需求匹配, 专线机场对比, 梯子选购决策, 机场推荐',
     canonicalPath: 'recommend/',
-    breadcrumbs: [{ label: '首页', target: 'index.html' }, { label: '机场推荐' }],
+    breadcrumbs: [{ label: '首页', target: 'index.html' }, { label: '机场选型指南' }],
     contentHtml: hubContent
   }));
 
