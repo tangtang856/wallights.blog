@@ -8,6 +8,7 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const { airports, DOMAIN, getRelativePath, renderLayout, emitHtml } = require('./build-site-engine');
 const { renderMagazineHero, renderPodium, renderDashboardStream, renderScenarioDeck, renderReviewVerdict } = require('./ui-framework');
+const { addContextualLinks } = require('./internal-linker');
 
 const allUrlsForSitemap = [];
 
@@ -718,7 +719,7 @@ function buildAirportProfilesAndReviews() {
   }));
 
   // Detail Pages for each airport: airport/[slug] and review/[slug]
-  airports.forEach(ap => {
+  airports.forEach((ap, apIdx) => {
     // 1. Airport Profile Page: airport/[slug]/index.html
     const profilePath = `airport/${ap.slug}/index.html`;
     registerPage(profilePath);
@@ -791,6 +792,19 @@ function buildAirportProfilesAndReviews() {
               ${ap.disadvantages.map(dis => `<li>${dis}</li>`).join('')}
             </ul>
           </div>
+        </div>
+
+        
+        <!-- Prev / Next Airport Review Navigation -->
+        <div class="article-pager">
+          <a href="${getRelativePath(profilePath, `airport/${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).slug}/index.html`)}" class="pager-card pager-prev">
+            <span class="pager-label">← 上一个品牌档案</span>
+            <span class="pager-title">${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).name} (¥${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).startingPrice}/月起)</span>
+          </a>
+          <a href="${getRelativePath(profilePath, `airport/${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).slug}/index.html`)}" class="pager-card pager-next">
+            <span class="pager-label">下一个品牌档案 →</span>
+            <span class="pager-title">${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).name} (¥${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).startingPrice}/月起)</span>
+          </a>
         </div>
 
         <div style="margin-top: 36px; padding: 20px; background: var(--neutral-light); border-radius: var(--radius-md);">
@@ -949,7 +963,17 @@ function buildAirportProfilesAndReviews() {
         { label: '评测中心', target: 'review/index.html' },
         { label: `${ap.name}深度评测` }
       ],
-      contentHtml: reviewContent
+      contentHtml: addContextualLinks(reviewContent, reviewPath) + `
+        <div class="article-pager">
+          <a href="${getRelativePath(reviewPath, `review/${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).slug}/index.html`)}" class="pager-card pager-prev">
+            <span class="pager-label">← 上一个机场评测</span>
+            <span class="pager-title">${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).name} (¥${(apIdx > 0 ? airports[apIdx - 1] : airports[airports.length - 1]).startingPrice}/月起)</span>
+          </a>
+          <a href="${getRelativePath(reviewPath, `review/${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).slug}/index.html`)}" class="pager-card pager-next">
+            <span class="pager-label">下一个机场评测 →</span>
+            <span class="pager-title">${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).name} (¥${(apIdx < airports.length - 1 ? airports[apIdx + 1] : airports[0]).startingPrice}/月起)</span>
+          </a>
+        </div>`
     }));
   });
 }

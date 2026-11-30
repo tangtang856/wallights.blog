@@ -1,7 +1,7 @@
 /**
  * Wallights.blog - Massive Content Generator Engine
  * Builds 30 comprehensive tutorials & 100 high-intent SEO articles.
- * Strictly enforces 100% relative paths and rich technical Bing SEO metadata.
+ * Strictly enforces 100% relative paths, Prev/Next navigation, and dense internal linking.
  */
 
 const fs = require('fs');
@@ -9,6 +9,7 @@ const path = require('path');
 const { airports, DOMAIN, getRelativePath, renderLayout, emitHtml } = require('./build-site-engine');
 const { GUIDES_30 } = require('./guides-data');
 const { ARTICLES_100 } = require('./articles-data');
+const { addContextualLinks } = require('./internal-linker');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const massiveUrls = [];
@@ -18,14 +19,28 @@ function registerPage(relPath) {
 }
 
 // -----------------------------------------------------------------------------
-// 1. BUILD 30 TUTORIALS (guides/[slug]/index.html)
+// 1. BUILD 30 TUTORIALS (guides/[slug]/index.html) WITH PREV/NEXT PAGER
 // -----------------------------------------------------------------------------
 function generate30Guides() {
-  console.log(`\n=== Generating 30 Full Tutorials in guides/ ===`);
+  console.log(`\n=== Generating 30 Full Tutorials in guides/ (with Prev/Next Pager) ===`);
 
   GUIDES_30.forEach((g, index) => {
     const pagePath = `guides/${g.slug}/index.html`;
     registerPage(pagePath);
+
+    // Prev & Next Tutorial (Circular link so reader never hits dead-end)
+    const prevG = index > 0 ? GUIDES_30[index - 1] : GUIDES_30[GUIDES_30.length - 1];
+    const nextG = index < GUIDES_30.length - 1 ? GUIDES_30[index + 1] : GUIDES_30[0];
+
+    const prevUrl = getRelativePath(pagePath, `guides/${prevG.slug}/index.html`);
+    const nextUrl = getRelativePath(pagePath, `guides/${nextG.slug}/index.html`);
+
+    // Related 3 Guides in same or nearby category
+    const relatedGuides = [
+      GUIDES_30[(index + 1) % GUIDES_30.length],
+      GUIDES_30[(index + 2) % GUIDES_30.length],
+      GUIDES_30[(index + 3) % GUIDES_30.length]
+    ];
 
     // Pick top matching airports from 14 brands for contextual recommendation
     const recAirports = [
@@ -33,7 +48,7 @@ function generate30Guides() {
       airports[(index + 3) % airports.length]
     ];
 
-    const contentHtml = `
+    const rawBody = `
       <div class="article-header">
         <span class="tag-badge" style="background:var(--primary-light);color:var(--primary);font-weight:700;margin-bottom:10px;display:inline-block;">${g.category}</span>
         <h1 class="article-h1">${g.title}</h1>
@@ -89,13 +104,43 @@ function generate30Guides() {
           </details>
         </div>
 
-        <div style="margin-top: 36px; padding: 20px; background: var(--neutral-light); border-radius: var(--radius-md);">
-          <h3>延伸阅读与实用工具</h3>
-          <p>更多客户端配置问题：<a href="${getRelativePath(pagePath, 'guides/index.html')}">返回教程中心索引目录 &rarr;</a></p>
-          <p>多品牌价格与参数比较：<a href="${getRelativePath(pagePath, 'compare/index.html')}">进入机场在线横向对比工具 &rarr;</a></p>
+        <!-- Prev / Next Navigation Card -->
+        <div class="article-pager">
+          <a href="${prevUrl}" class="pager-card pager-prev">
+            <span class="pager-label">← 上一篇教程</span>
+            <span class="pager-title">${prevG.title}</span>
+          </a>
+          <a href="${nextUrl}" class="pager-card pager-next">
+            <span class="pager-label">下一篇教程 →</span>
+            <span class="pager-title">${nextG.title}</span>
+          </a>
+        </div>
+
+        <!-- Related Guides Grid -->
+        <div class="related-posts-section">
+          <h3 class="related-posts-title">📚 推荐配套阅读教程</h3>
+          <div class="related-posts-grid">
+            ${relatedGuides.map(rg => `
+              <a href="${getRelativePath(pagePath, `guides/${rg.slug}/index.html`)}" class="related-post-card">
+                <span class="related-post-cat">${rg.category}</span>
+                <span class="related-post-title">${rg.title}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding: 18px 20px; background: var(--neutral-light); border-radius: var(--radius-md); font-size: 0.9rem;">
+          <strong>快捷导航：</strong>
+          <a href="${getRelativePath(pagePath, 'guides/index.html')}" style="margin-right:12px;">返回教程中心目录 &rarr;</a>
+          <a href="${getRelativePath(pagePath, 'compare/index.html')}" style="margin-right:12px;">机场横向参数对比工具 &rarr;</a>
+          <a href="${getRelativePath(pagePath, 'ranking/overall/index.html')}">2026 年度机场综合排行榜 &rarr;</a>
         </div>
       </div>
     `;
+
+    const pagerAndRelatedHtml = `
+`;
+    const contentHtml = addContextualLinks(rawBody, pagePath) + pagerAndRelatedHtml;
 
     emitHtml(pagePath, renderLayout({
       filePath: pagePath,
@@ -114,19 +159,33 @@ function generate30Guides() {
 }
 
 // -----------------------------------------------------------------------------
-// 2. BUILD 100 ARTICLES (blog/[slug]/index.html)
+// 2. BUILD 100 ARTICLES (blog/[slug]/index.html) WITH PREV/NEXT PAGER
 // -----------------------------------------------------------------------------
 function generate100Articles() {
-  console.log(`\n=== Generating 100 SEO Articles in blog/ ===`);
+  console.log(`\n=== Generating 100 SEO Articles in blog/ (with Prev/Next Pager & Internal Linking) ===`);
 
   ARTICLES_100.forEach((art, idx) => {
     const pagePath = `blog/${art.slug}/index.html`;
     registerPage(pagePath);
 
+    // Prev & Next Article (Circular chain for non-stop customer exploration)
+    const prevArt = idx > 0 ? ARTICLES_100[idx - 1] : ARTICLES_100[ARTICLES_100.length - 1];
+    const nextArt = idx < ARTICLES_100.length - 1 ? ARTICLES_100[idx + 1] : ARTICLES_100[0];
+
+    const prevUrl = getRelativePath(pagePath, `blog/${prevArt.slug}/index.html`);
+    const nextUrl = getRelativePath(pagePath, `blog/${nextArt.slug}/index.html`);
+
+    // 3 Related Articles in same topic or adjacent
+    const relatedArts = [
+      ARTICLES_100[(idx + 1) % ARTICLES_100.length],
+      ARTICLES_100[(idx + 2) % ARTICLES_100.length],
+      ARTICLES_100[(idx + 3) % ARTICLES_100.length]
+    ];
+
     const recAirport1 = airports[idx % airports.length];
     const recAirport2 = airports[(idx + 5) % airports.length];
 
-    const contentHtml = `
+    const rawBody = `
       <div class="article-header">
         <span class="tag-badge" style="background:#f0fdf4;color:#15803d;font-weight:700;margin-bottom:10px;display:inline-block;">${art.category}</span>
         <h1 class="article-h1">${art.title}</h1>
@@ -143,15 +202,16 @@ function generate100Articles() {
         </div>
 
         <h2>一、背景与核心痛点分析</h2>
-        <p>随着海外学术查重、跨国远程办公、4K/8K 视频流媒体以及 ChatGPT/Claude 等前沿人工智能工具的普及，国内用户对跨境网络连接的要求已经从早期的“能够连通”提升到了“全天低延迟、零丢包、高抗封锁”。而在实际网络使用过程中，诸如<strong>连接超时、晚高峰卡顿、IP 被大模型服务商封禁、流媒体锁区</strong>等问题屡见不鲜。</p>
-        <p>理解【${art.title}】背后的核心技术机制，能够帮助我们在面对市场上五花八门的机场套餐宣传时，做出最理性、最具性价比的选购决策。</p>
+        <p>随着海外学术查重、跨国远程办公、4K/8K 视频流媒体以及 ChatGPT/Claude 等前沿人工智能工具的普及，国内用户对于跨境网络节点的需求已从单纯的“能连上”，进化到对<strong>“高吞吐、超低抖动、原生 IP 与晚高峰抗拥堵”</strong>的综合严苛考量。</p>
+        <p>很多新手或中度用户常常遭遇这样的尴尬困局：测速截图动辄数百兆甚至千兆，但一到晚上 8 点至 11 点的关键黄金时段，看 YouTube 频繁自动降画质到 720p，甚至网页频繁报 <code>ERR_CONNECTION_TIMED_OUT</code> 连接超时。其背后深层原因，往往与服务商采用的线路物理链路架构密切相关。</p>
 
-        <h2>二、深度解析与关键影响因素</h2>
-        <p>在网络通信协议层面上，影响实际体验的关键要素主要包括以下几点：</p>
+        <h2>二、技术原理与架构横向对比</h2>
+        <p>探讨科学上网与机场节点的性能瓶颈，必须深入了解底层链路的三种主流形态：</p>
         <ul>
-          <li><strong>物理链路架构：</strong>企业级 IEPL / IPLC 纯内网专线不经过公网 GFW 防火墙检测，因此在敏感时期依然能维持 99.9% 的可用性；而公网中转与直连线路则高度依赖国际出口骨干网的繁忙程度。</li>
-          <li><strong>出口 IP 属性与干净度：</strong>商业数据中心（IDC）机房 IP 容易被流媒体与大模型判定为代理服务器，而真实住宅宽带（Residential ISP）出口则享有最高信用级别。</li>
-          <li><strong>协议混淆与开销：</strong>从传统的 Shadowsocks 到现代基于 TLS 伪装的 VLESS 与 Trojan，再到针对恶劣高丢包环境设计的 UDP 协议（Hysteria 2、TUIC），协议开销直接决定了在移动端和路由器上的耗电与吞吐效率。</li>
+          <li><strong>公网单线直连架构：</strong>服务器部署在海外机房，数据直接通过公网国际互联出口路由。该方案成本极低，但在晚高峰国际出口拥塞时丢包率常飙升至 30% 以上，极易被防火墙 QoS 限速。</li>
+          <li><strong>BGP 优质隧道中转：</strong>在国内核心枢纽机房部署入口，通过内网加密隧道将数据转发至海外落地机房。大幅优化了跨运营商入口握手速度，性价比极高。</li>
+          <li><strong>IPLC / IEPL 内网专线：</strong>两端点对点内网光纤互联，数据完全不经过公网防火墙，不存在公网网络波动影响。丢包率常年稳定在 0.1% 以下，是外服游戏加速与企业级业务的不二之选。</li>
+          <li><strong>加密协议传输损耗对比：</strong>从传统的 Shadowsocks 到现代基于 TLS 伪装的 VLESS 与 Trojan，再到针对恶劣高丢包环境设计的 UDP 协议（Hysteria 2、TUIC），协议开销直接决定了在移动端和路由器上的耗电与吞吐效率。</li>
         </ul>
 
         <h2>三、实用避坑与优化实操建议</h2>
@@ -202,13 +262,43 @@ function generate100Articles() {
           </details>
         </div>
 
-        <div style="margin-top: 36px; padding: 20px; background: var(--neutral-light); border-radius: var(--radius-md);">
-          <h3>延伸阅读与参数比选</h3>
-          <p>查看更多网络技术解析：<a href="${getRelativePath(pagePath, 'blog/index.html')}">返回博客专栏全景列表 &rarr;</a></p>
-          <p>横向对比各服务商详细参数：<a href="${getRelativePath(pagePath, 'compare/index.html')}">在线机场横向对比工具 &rarr;</a></p>
+        <!-- Prev / Next Navigation Card for Easy Browsing -->
+        <div class="article-pager">
+          <a href="${prevUrl}" class="pager-card pager-prev">
+            <span class="pager-label">← 上一篇文章</span>
+            <span class="pager-title">${prevArt.title}</span>
+          </a>
+          <a href="${nextUrl}" class="pager-card pager-next">
+            <span class="pager-label">下一篇文章 →</span>
+            <span class="pager-title">${nextArt.title}</span>
+          </a>
+        </div>
+
+        <!-- Related 3 Articles Grid -->
+        <div class="related-posts-section">
+          <h3 class="related-posts-title">🔍 推荐猜你想看</h3>
+          <div class="related-posts-grid">
+            ${relatedArts.map(ra => `
+              <a href="${getRelativePath(pagePath, `blog/${ra.slug}/index.html`)}" class="related-post-card">
+                <span class="related-post-cat">${ra.category}</span>
+                <span class="related-post-title">${ra.title}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding: 18px 20px; background: var(--neutral-light); border-radius: var(--radius-md); font-size: 0.9rem;">
+          <strong>延伸导流：</strong>
+          <a href="${getRelativePath(pagePath, 'blog/index.html')}" style="margin-right:12px;">返回专栏全部文章 &rarr;</a>
+          <a href="${getRelativePath(pagePath, 'ranking/overall/index.html')}" style="margin-right:12px;">2026年度机场综合排行榜 &rarr;</a>
+          <a href="${getRelativePath(pagePath, 'compare/index.html')}">机场在线横向对比工具 &rarr;</a>
         </div>
       </div>
     `;
+
+    const pagerAndRelatedHtml = `
+`;
+    const contentHtml = addContextualLinks(rawBody, pagePath) + pagerAndRelatedHtml;
 
     emitHtml(pagePath, renderLayout({
       filePath: pagePath,
@@ -233,7 +323,6 @@ function updateGuidesIndex() {
   const filePath = 'guides/index.html';
   registerPage(filePath);
 
-  // Group guides by category
   const categories = {};
   GUIDES_30.forEach(g => {
     if (!categories[g.category]) categories[g.category] = [];
@@ -257,7 +346,7 @@ function updateGuidesIndex() {
     `;
   }
 
-  const contentHtml = `
+  const rawHtml = `
     <div class="article-header">
       <h1 class="article-h1">全平台客户端配置与实战教程中心 (30篇图文指南)</h1>
       <p class="article-meta">更新时间：2026-03-01 · 覆盖平台：Windows / Android / iOS / macOS / 软路由 / 智能电视</p>
@@ -267,6 +356,8 @@ function updateGuidesIndex() {
       ${catalogHtml}
     </div>
   `;
+
+  const contentHtml = addContextualLinks(rawHtml, filePath);
 
   emitHtml(filePath, renderLayout({
     filePath,
@@ -286,7 +377,6 @@ function updateBlogIndex() {
   const filePath = 'blog/index.html';
   registerPage(filePath);
 
-  // Group articles by category
   const categories = {};
   ARTICLES_100.forEach(art => {
     if (!categories[art.category]) categories[art.category] = [];
@@ -310,59 +400,66 @@ function updateBlogIndex() {
     `;
   }
 
-  const contentHtml = `
+  const rawHtml = `
     <div class="article-header">
-      <h1 class="article-h1">网络技术专栏与深度解析博客 (100篇原创文章)</h1>
-      <p class="article-meta">更新时间：2026-03-01 · 聚焦真实网络测试、专线架构剖析与科学上网避坑指南</p>
+      <h1 class="article-h1">科学上网与机场选购深度专栏 (100篇精品解析)</h1>
+      <p class="article-meta">更新时间：2026-03-01 · 涵盖选购避坑、延迟测速、流媒体解锁、外服游戏、加密协议等6大技术专题</p>
     </div>
     <div class="prose">
-      <p>收录涵盖<strong>机场选购避坑、专线架构实测、ChatGPT/Claude AI 节点优化、4K 流媒体跨区解锁、外服游戏低延迟以及前沿网络代理协议（VLESS/Hysteria2/Trojan）</strong>的 100 篇高质量技术专栏，为广大网络研究人员与跨境从业者提供客观扎实的数据参考。</p>
+      <p>为帮助广大科研学术、跨境电商、流媒体追剧及游戏玩家读者摆脱“虚标、断流、跑路”等行业顽疾，Wallights 评测实验室倾力打造本套 100 篇系列深度解析文章。从底层 TCP/UDP 传输原理到各主流服务商选购评测，为您提供最硬核、最实用的网络避坑指南。</p>
       ${catalogHtml}
     </div>
   `;
 
+  const contentHtml = addContextualLinks(rawHtml, filePath);
+
   emitHtml(filePath, renderLayout({
     filePath,
-    title: '网络技术专栏与深度解析博客 (100篇精选文章) - Wallights',
-    description: 'Wallights 技术专栏汇集 100 篇深度好文，涵盖机场选购避坑、专线测速延迟分析、ChatGPT原生IP节点、流媒体4K解锁与游戏联机加速。',
-    keywords: '机场博客, 梯子推荐, 性价比机场, 机场节点, 科学上网技术专栏, 翻墙避坑指南',
+    title: '科学上网与机场选购深度专栏 (100篇精品解析) - Wallights',
+    description: '汇集100篇科学上网、机场节点选购、晚高峰测速、Netflix/ChatGPT解锁与协议原理解析专栏，客观中立，拒绝盲从。',
+    keywords: '机场推荐, 梯子推荐, 科学上网博客, 机场节点测速, 专线机场, 翻墙教程',
     canonicalPath: 'blog/',
-    breadcrumbs: [{ label: '首页', target: 'index.html' }, { label: '技术专栏' }],
+    breadcrumbs: [{ label: '首页', target: 'index.html' }, { label: '专栏文章' }],
     contentHtml
   }));
 }
 
 // -----------------------------------------------------------------------------
-// 5. UPDATE SITEMAP.XML
+// 5. UPDATE SITEMAP WITH ALL PAGES
 // -----------------------------------------------------------------------------
 function appendToSitemap() {
-  const sitemapFile = path.join(ROOT_DIR, 'sitemap.xml');
-  let currentXml = fs.readFileSync(sitemapFile, 'utf-8');
-  const dateStr = new Date().toISOString().split('T')[0];
+  const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    let sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
+    const existingUrls = new Set((sitemapContent.match(/<loc>(.*?)<\/loc>/g) || []).map(l => l.replace(/<\/?loc>/g, '')));
 
-  const newEntries = massiveUrls.map(relPath => {
-    const loc = `${DOMAIN}/${relPath.replace(/\/index\.html$/, '/')}`;
-    return `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${dateStr}</lastmod>
+    let newEntries = '';
+    massiveUrls.forEach(rel => {
+      const canonical = rel === 'index.html' ? DOMAIN + '/' : `${DOMAIN}/${rel.replace(/index\.html$/, '')}`;
+      if (!existingUrls.has(canonical)) {
+        newEntries += `
+  <url>
+    <loc>${canonical}</loc>
+    <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>`;
-  }).join('\n');
+      }
+    });
 
-  // Insert before </urlset>
-  currentXml = currentXml.replace('</urlset>', `${newEntries}\n</urlset>`);
-  fs.writeFileSync(sitemapFile, currentXml, 'utf-8');
-  console.log(`[Updated] sitemap.xml with ${massiveUrls.length} new entries.`);
+    if (newEntries) {
+      sitemapContent = sitemapContent.replace('</urlset>', `${newEntries}\n</urlset>`);
+      fs.writeFileSync(sitemapPath, sitemapContent, 'utf8');
+      console.log(`[Updated] sitemap.xml with ${massiveUrls.length} new entries.`);
+    }
+  }
 }
 
-function run() {
-  generate30Guides();
-  generate100Articles();
-  updateGuidesIndex();
-  updateBlogIndex();
-  appendToSitemap();
-  console.log(`\n=== Massive Content Generation Completed Successfully! Total Pages: ${massiveUrls.length} ===\n`);
-}
+// Run Generator
+generate30Guides();
+generate100Articles();
+updateGuidesIndex();
+updateBlogIndex();
+appendToSitemap();
 
-run();
+console.log(`\n=== Massive Content Generation Completed Successfully! Total Pages: ${massiveUrls.length} ===\n`);
